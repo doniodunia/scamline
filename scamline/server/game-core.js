@@ -14,6 +14,7 @@ const PREFIX = "scamline-";
 const W = 40, H = 14;
 const MIN_PLAYERS = 4, MAX_PLAYERS = 8;
 const ROUNDS = 5, ROUND_TIME = 75, INTERMISSION = 6;
+const TURN_TIME = 12, DOOR_TIME = 12;   // rus ruleti tetik süresi, kapılar turu süresi
 const SPEED = 4.0, RAD = 0.32;
 const COLORS = ["#ffc857","#ff8a5b","#7d6bff","#3ee0c4","#ff5d8f","#a4ff6b","#6bd7ff","#c28bff"];
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -140,6 +141,8 @@ function publicRoom(){
     voted: room.players.filter(p => p.voted).map(p => p.id),
     solved: room.players.filter(p => p.solved).map(p => p.id),
     results: room.results, endInfo: room.endInfo,
+    doorsOpen: !!doorsOpen,
+    rl: room.roundKind === "roulette" && room.roundData && room.roundData.active ? { h: room.roundData.holderId, p: room.roundData.pulled, t: room.roundData.turnLeft } : null,
     players: room.players.map(p => ({
       id: p.id, name: p.name, color: p.color, num: p.num,
       x: +p.x.toFixed(2), y: +p.y.toFixed(2), score: p.score,
@@ -194,7 +197,8 @@ function hostHandle(m, from){
       if (!p || room.status !== "play") return;
       const to = room.players.find(x => x.id === m.to);
       if (!to || to.id === from) return;
-      if (findCall(from) || findCall(to.id)) return sendTo(from, { type: "error", msg: "Hat meşgul." });
+      if (findCall(from)) return sendTo(from, { type: "error", msg: "Zaten bir görüşmedesin." });
+      if (findCall(to.id)) return sendTo(from, { type: "busy", name: to.name });
       sendTo(to.id, { type: "ringing", from: p.id, fromName: p.name, fromNum: p.num });
       sendTo(from, { type: "info", msg: `${to.name} aranıyor...` });
       break;
@@ -210,7 +214,7 @@ function hostHandle(m, from){
     }
     case "decline": {
       const caller = room.players.find(x => x.id === m.from);
-      if (caller) sendTo(caller.id, { type: "info", msg: `${p ? p.name : "Karşı taraf"} açmadı.` });
+      if (caller) sendTo(caller.id, { type: "declined", name: p ? p.name : "" });
       break;
     }
     case "hang": {
@@ -281,8 +285,39 @@ function hostHandle(m, from){
       hostLeave(from);
       break;
     }
+    case "cancel": { const to = room.players.find(x => x.id === m.to); if (to) sendTo(to.id, { type: "ringEnd" }); break; }
+    case "shoot": rouletteShoot(from, m.target); break;
     case "chat": break;
   }
+}
+// ---------- Rus ruleti (mini oyun) ----------
+// 6 yuvalı silahta tek gerçek mermi vardır. Her tetik çekişte bir yuva harcanır;
+// ihtimal = 1 / kalan yuva. Silah vurulmazsa bir sonraki kişiye geçer.
+function rouletteShoot(from, targetId){
+  const rd = room && room.roundData;
+  if (!rd || !rd.active || room.roundKind !== "roulette" || rd.holderId !== from) return;
+  const shooter = room.players.find(x => x.id === from);
+  const target = room.players.find(x => x.id === targetId);
+  if (!shooter || !target || target.id === from) return;
+  const hit = rd.pulled === rd.live;
+  broadcast({ type: "shot", shooter: shooter.name, target: target.name, chance: Math.floor(100 / (6 - rd.pulled)), hit });
+  if (hit) {
+    target.score -= 1;
+    rd.hitText = `💥 ${target.name} vuruldu! -1 puan`;
+    return endRound();
+  }
+  rd.pulled++;
+  rd.holderId = target.id;
+  rd.turnLeft = TURN_TIME;
+  broadcastRoom();
+}
+function rouletteAuto(){
+  const rd = room && room.roundData;
+  if (!rd || !rd.active) return;
+  if (!room.players.some(p => p.id === rd.holderId)) rd.holderId = room.players[0].id;
+  const others = room.players.filter(p => p.id !== rd.holderId);
+  if (!others.length) return endRound();
+  rouletteShoot(rd.holderId, others[Math.floor(Math.random() * others.length)].id);
 }
 function findCall(id){ return room.calls.find(c => c[0] === id || c[1] === id); }
 function endCallOf(id, reason){
@@ -300,7 +335,7 @@ let roundStartedAt = 0;
 function nextRound(){
   room.round++;
   if (room.round > ROUNDS) return endGame("Tüm turlar bitti.");
-  room.roundKind = ["odd", "code", "wire", "target"][Math.floor(Math.random() * 4)];
+  room.roundKind = ["odd", "code", "wire", "target", "roulette", "door"][Math.floor(Math.random() * 6)];
   room.players.forEach(p => { p.vote = null; p.voted = false; p.solved = false; });
   room.calls = [];
   room.timeLeft = ROUND_TIME;
@@ -341,6 +376,17 @@ function nextRound(){
       sendTo(p.id, { type: "task", kind: "target", own: cards[i], wanted: cards[(i + 1) % n] });
     });
   }
+  if (room.roundKind === "roulette") {
+    const holder = room.players[Math.floor(Math.random() * room.players.length)];
+    const chambers = shuffle([1, 0, 0, 0, 0, 0]);
+    room.roundData = { active: true, holderId: holder.id, pulled: 0, live: chambers.indexOf(1), turnLeft: TURN_TIME, hitText: "" };
+  }
+  if (room.roundKind === "door") {
+    doorsOpen = true;
+    room.players.forEach((p, i) => { p.x = 3 + i * 4; p.y = 6.5; });   // koridorun ortasına ışınla
+    room.roundData = { active: true };
+    room.timeLeft = DOOR_TIME;
+  }
   roundStartedAt = nowMs();
   broadcast({ type: "roundStart", round: room.round, kind: room.roundKind });
   onMsg({ type: "roundStart", round: room.round, kind: room.roundKind });
@@ -360,6 +406,10 @@ function endRound(){
     const votesOnOdd = room.players.filter(p => p.vote === odd.id).length;
     if (votesOnOdd === 0) odd.score += 3;
     text = `Farklı olan: ${odd.name} (${room.roundData.other}). Doğru bilenler +2.${votesOnOdd === 0 ? " Yakalanmadı, +3!" : ""}`;
+  } else if (room.roundKind === "roulette") {
+    text = room.roundData.hitText || "Kimse vurulmadı.";
+  } else if (room.roundKind === "door") {
+    text = "Kapılar açıldı! Herkes koridorda.";
   } else {
     text = `Şifre: ${room.roundData.code}. Çözenler: ${room.players.filter(p => p.solved).map(p => p.name).join(", ") || "yok"}`;
   }
@@ -390,7 +440,12 @@ setInterval(() => {
       if (room.intermission === 0 && room.round < ROUNDS) nextRound();
       else if (room.intermission === 0 && room.round >= ROUNDS) endGame("Tüm turlar bitti.");
     } else if (room.roundData && room.roundData.active) {
+      if (room.roundKind === "roulette") {
+        room.roundData.turnLeft--;
+        if (room.roundData.turnLeft <= 0) rouletteAuto();
+      }
       room.timeLeft--;
+
       if (room.timeLeft <= 0) endRound();
     }
   }
