@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scam Line - Faz 1</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#06050f;color:#f1eeff;font-family:system-ui,"Segoe UI",sans-serif;overflow:hidden}
+.screen{display:none;position:fixed;inset:0}
+.screen.active{display:block}
+#screenHome{display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#3a1d6e66,transparent 60%),#06050f}
+#screenHome.active{display:flex}
+.card{background:linear-gradient(180deg,#1d1941,#141130);border:1px solid #2e2860;border-radius:20px;padding:28px;width:min(420px,92vw);text-align:center;box-shadow:0 30px 80px #000a}
+.logo{margin:0 0 8px;font-size:34px;font-weight:900;background:linear-gradient(90deg,#3ee0c4,#ffc857);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:#9a93c9;font-size:14px;line-height:1.6;margin:0 0 14px}
+.field{display:block;text-align:left;color:#9a93c9;font-size:13px;margin-bottom:12px}
+input{display:block;width:100%;margin-top:6px;background:#0c0a20;border:1px solid #2e2860;color:#f1eeff;border-radius:10px;padding:10px 12px;font-size:15px;outline:none}
+input:focus{border-color:#3ee0c4}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.row input{flex:1;margin:0}
+.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px;color:#06201c;background:linear-gradient(90deg,#3ee0c4,#23b8d6)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.big{width:100%;padding:12px;font-size:15px}
+.btn.ghost{background:transparent;color:#f1eeff;border:1px solid #2e2860}
+.btn.warn{background:linear-gradient(90deg,#ff5d8f,#ff3b6b);color:#fff}
+.btn.gold{background:linear-gradient(90deg,#ffc857,#ffb020);color:#1a1140}
+.msg{color:#ff8a5b;min-height:18px;margin-top:12px;font-size:14px}
+#cv{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.pill{background:#0a0820dd;border:1px solid #2e2860;border-radius:12px;padding:8px 12px;backdrop-filter:blur(6px);font-size:13px}
+.hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.hud > *{pointer-events:auto}
+.score-list div{display:flex;justify-content:space-between;gap:14px;padding:2px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.prompt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#171432ee;border:1px solid #3ee0c4;padding:7px 14px;border-radius:999px;font-size:14px;display:none}
+.banner{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0a0820ee;border:1px solid #ffc857;border-radius:16px;padding:18px 24px;text-align:center;font-size:17px;display:none;max-width:90vw}
+/* Telefon */
+#phone{position:fixed;right:-380px;top:60px;width:340px;height:520px;background:#0e0c24;border:2px solid #2e2860;border-radius:26px;box-shadow:0 30px 70px #000c;transition:right .35s ease;display:flex;flex-direction:column;overflow:hidden;z-index:10}
+#phone.open{right:20px}
+#phone header{padding:14px 16px;background:linear-gradient(90deg,#1b3f3a,#1d2a52);font-weight:800;display:flex;justify-content:space-between;align-items:center}
+#phone .tabs{display:flex;border-bottom:1px solid #2e2860}
+#phone .tabs button{flex:1;padding:10px;background:none;border:0;color:#9a93c9;font-weight:700;cursor:pointer}
+#phone .tabs button.on{color:#3ee0c4;border-bottom:2px solid #3ee0c4}
+#phone .body{flex:1;overflow:auto;padding:10px}
+.contact{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#171432;margin-bottom:8px}
+.contact .info{flex:1;font-size:14px}
+.contact small{color:#9a93c9}
+.chat-box{display:flex;flex-direction:column;gap:6px}
+.bub{max-width:80%;padding:7px 10px;border-radius:12px;font-size:14px;line-height:1.4}
+.bub.me{align-self:flex-end;background:#3ee0c4;color:#06201c}
+.bub.them{align-self:flex-start;background:#221d4d}
+#phone .inp{display:flex;gap:6px;padding:8px;border-top:1px solid #2e2860}
+#phone .inp input{margin:0;font-size:13px;padding:8px}
+.callbar{padding:10px;background:#1b3f3a;font-size:13px;display:none}
+.keypad{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.keypad input{width:54px;text-align:center;font-size:24px;font-weight:800;margin:0}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#06050fcc;z-index:20}
+.overlay.show{display:flex}
+.modal{background:linear-gradient(180deg,#1d1941,#141130);border:1px solid #2e2860;border-radius:18px;padding:22px;width:min(420px,92vw)}
+.modal h2{margin:0 0 6px}
+.lobby-panel{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);text-align:center;min-width:280px}
+#lobbyList{display:none}
+.lobby-top{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0a0820dd;border:1px solid #2e2860;border-radius:14px;padding:10px 22px;text-align:center;display:none;z-index:5}
+.lobby-top b{font-size:28px;letter-spacing:6px;color:#ffc857}
+.lobby-panel .p{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px}
+.toast{position:fixed;top:22%;left:50%;transform:translateX(-50%);background:#221d4dee;border:1px solid #3ee0c4;padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;z-index:30;font-size:14px}
+.toast.show{opacity:1}
+.ctrl-hint{position:fixed;left:12px;bottom:10px;font-size:12px;color:#c9c3ef;background:#0a0820aa;padding:6px 10px;border-radius:10px;pointer-events:none;line-height:1.5}
+.hidden{display:none!important}
+#phone{top:40px;height:560px;width:350px}
+.lobby-panel{left:16px;top:12px;bottom:auto;transform:none;text-align:left;min-width:0;pointer-events:none}
+.lobby-panel>b,#btnStart{display:none!important}
+#lobbyList{display:block;font-size:22px;font-weight:800;text-shadow:0 2px 6px #000;color:#fff}
+.lobby-panel .p{font-size:22px;padding:9px 0}
+.lobby-top{top:auto;bottom:72px;left:16px;transform:none;background:none;border:0;padding:0;text-align:left;text-shadow:0 2px 6px #000}
+.lobby-top b{font-size:24px;letter-spacing:4px}
+#startHint{position:fixed;left:50%;top:57%;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:6}
+#startHint .sh-t{font-weight:900;font-size:24px;color:#fff;text-shadow:0 2px 10px #000}
+#startHint .lc{filter:drop-shadow(0 0 7px #ffc857);animation:lcp .8s infinite alternate}
+@keyframes lcp{from{opacity:.5}to{opacity:1}}
+#cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff8;pointer-events:none;z-index:4}
+</style>
+</head>
+<body>
+
+<section id="screenHome" class="screen active">
+  <div class="card">
+    <h1 class="logo">SCAM LINE</h1>
+    <p class="muted">8 odalı bir ofiste telefonla konuş, ipuçlarını topla, puanını artır. Herkes eşit: en çok puanı toplayan kazanır.</p>
+    <label class="field">Takma adın<input id="pName" placeholder="Örn: Lale" maxlength="14"></label>
+    <button id="btnCreate" class="btn big">Oda Kur</button>
+    <div style="height:14px"></div>
+    <div class="row">
+      <input id="pCode" placeholder="LOBİ KODU" maxlength="6" style="text-transform:uppercase;letter-spacing:3px;text-align:center">
+      <button id="btnJoin" class="btn">Katıl</button>
+    </div>
+    <p id="homeMsg" class="msg"></p>
+  </div>
+</section>
+
+<section id="screenGame" class="screen">
+  <canvas id="cv"></canvas>
+
+  <div class="hud">
+    <div class="pill">
+      <div>Kod: <b id="codeTxt" style="color:#ffc857;letter-spacing:2px">------</b> <span id="stateTxt" class="muted" style="margin:0"></span></div>
+      <div id="roundTxt" style="margin-top:4px"></div>
+      <div id="taskTxt" style="margin-top:4px;color:#3ee0c4"></div>
+      <button id="btnMic" class="btn ghost" style="margin-top:6px;padding:6px 10px;font-size:12px;pointer-events:auto">🎤 Mikrofonu aç (izin ister)</button>
+    </div>
+    <div class="pill score-list" id="scores" style="min-width:200px"></div>
+  </div>
+
+  <div id="lobbyTop" class="lobby-top"><div class="small">ODA KODU</div><b id="lobbyCodeTxt">------</b></div>
+  <div id="cross"></div>
+  <div id="startHint"><div class="sh-t">Başlat</div>
+    <svg viewBox="0 0 60 90" width="62" height="93"><path d="M30 4C14 4 6 14 6 30V60C6 78 16 86 30 86C44 86 54 78 54 60V30C54 14 46 4 30 4Z" fill="#14121f" stroke="#fff" stroke-width="3"/><path class="lc" d="M28 5C14 6 7 15 7 30V40H28Z" fill="#ffc857"/><path d="M30 4V40M6 40H54" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="27" y="14" width="6" height="14" rx="3" fill="#fff"/></svg></div>
+  <div id="prompt" class="prompt"></div>
+  <div id="banner" class="banner"></div>
+  <div class="ctrl-hint">WASD: hareket · Fare: bakış (tıkla, imleç kilitlenir) · E: ev telefonu (boş yere tıklayınca kapanır) · Esc: imleci bırak</div>
+
+  <div id="lobbyPanel" class="lobby-panel hidden">
+    <b>Lobi</b>
+    <div id="lobbyList" style="margin-top:6px"></div>
+    <p id="lobbyHint" class="muted" style="font-size:12px;margin:8px 0"></p>
+    <button id="btnStart" class="btn big">Odayı Başlat</button>
+  </div>
+
+  <!-- Telefon -->
+  <div id="phone">
+    <header><span>📱 Hat</span><span id="btnPhoneClose" style="cursor:pointer">✕</span></header>
+    <div class="callbar" id="callBar"></div>
+    <div class="tabs">
+      <button id="tabContacts" class="on">Rehber</button>
+      <button id="tabChat">Mesajlar</button>
+      <button id="tabTask">Görev</button>
+    </div>
+    <div class="body" id="phoneBody"></div>
+    <div class="inp hidden" id="phoneInp"><input id="phoneText" maxlength="120" placeholder="Mesaj yaz..."><button class="btn" id="btnSendDm">Gönder</button></div>
+  </div>
+
+  <!-- Şifre tuş takımı -->
+  <div id="keypad" class="overlay">
+    <div class="modal">
+      <h2>🔐 Kasa Şifresi</h2>
+      <p class="muted" id="keyClue"></p>
+      <div class="keypad">
+        <input class="kd" maxlength="1"><input class="kd" maxlength="1"><input class="kd" maxlength="1"><input class="kd" maxlength="1">
+      </div>
+      <div class="row"><button id="btnKeySubmit" class="btn gold">Gönder</button><button id="btnKeyClose" class="btn ghost">Kapat</button></div>
+      <p id="keyMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <!-- Oyun sonu -->
+  <div id="endOv" class="overlay">
+    <div class="modal">
+      <h2 id="endTitle"></h2>
+      <div id="endList"></div>
+      <div class="row" style="margin-top:14px"><button id="btnEndHome" class="btn big">Ana ekrana dön</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+<script>
+// =====================================================================
+// SABİTLER
+// =====================================================================
+const PREFIX = "scamline-";
+const W = 40, H = 14;
+const MIN_PLAYERS = 4, MAX_PLAYERS = 8;
+const ROUNDS = 5, ROUND_TIME = 75, INTERMISSION = 6;
+const SPEED = 4.0, RAD = 0.32;
+const COLORS = ["#ffc857","#ff8a5b","#7d6bff","#3ee0c4","#ff5d8f","#a4ff6b","#6bd7ff","#c28bff"];
+const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const WORDS = [["Elma","Armut"],["Kiraz","Vişne"],["Muz","Kavun"],["Üzüm","Erik"],["Limon","Portakal"]];
+
+// Odalar: üst sıra 0..3 (interior y 1..4), alt sıra 4..7 (interior y 9..12)
+function roomOfTile(tx, ty){
+  const col = Math.floor(tx / 10);
+  if (col < 0 || col > 3) return -1;
+  if (ty >= 1 && ty <= 4) return col;
+  if (ty >= 9 && ty <= 12) return 4 + col;
+  return -1;
+}
+function roomBase(idx){ // oda iç alanının sol üst köşesi
+  const col = idx % 4, row = idx < 4 ? 0 : 1;
+  return { x0: col * 10, y0: row === 0 ? 1 : 9 };
+}
+// Harita tile kodları: 0 zemin, 1 duvar, 2 kilitli kapı, 3 masa, 4 telefon, 5 kasa
+function buildGrid(){
+  const g = [];
+  for (let y = 0; y < H; y++) g.push(new Array(W).fill(0));
+  for (let x = 0; x < W; x++) { g[0][x] = 1; g[H-1][x] = 1; }
+  for (let y = 0; y < H; y++) { g[y][0] = 1; g[y][W-1] = 1; }
+  // Ara duvarlar (odalar arası)
+  for (let x = 10; x < W; x += 10) for (let y = 1; y <= 12; y++) if (y <= 4 || y >= 9) g[y][x] = 1;
+  // Koridorun iki kenarı
+  for (let x = 1; x < W - 1; x++) { g[5][x] = 1; g[8][x] = 1; }
+  // Kapılar (kilitli başlangıç): her odanın koridora açılan iki tile'ı
+  for (let i = 0; i < 8; i++) {
+    const col = i % 4, dy = i < 4 ? 5 : 8;
+    g[dy][col * 10 + 4] = 2; g[dy][col * 10 + 5] = 2;
+  }
+  // Masa ve telefon (her odada)
+  for (let i = 0; i < 8; i++) {
+    const col = i % 4, row = i < 4 ? 0 : 1;
+    const ty = row === 0 ? 1 : 12;
+    for (let x = col * 10 + 3; x <= col * 10 + 6; x++) g[ty][x] = 3;
+  }
+  // Kasa (koridor ortasında)
+  g[6][20] = 5; g[7][20] = 5;
+  return g;
+}
+const GRID = buildGrid();
+let doorsOpen = false;   // tüm kapılar kilitli; ileride açılabilir
+
+function tileType(tx, ty){
+  if (tx < 0 || ty < 0 || tx >= W || ty >= H) return 1;
+  const t = GRID[ty][tx];
+  if (t === 2 && doorsOpen) return 0;
+  return t;
+}
+function solid(tx, ty){
+  const t = tileType(tx, ty);
+  return t !== 0;
+}
+function canStand(x, y){
+  if (solid(Math.floor(x), Math.floor(y))) return false;
+  for (let k = 0; k < 8; k++) {
+    const a = k * Math.PI / 4;
+    if (solid(Math.floor(x + Math.cos(a) * RAD), Math.floor(y + Math.sin(a) * RAD))) return false;
+  }
+  return true;
+}
+// Bir noktanın bulunduğu bölge: 0-7 oda, 8 koridor, -1 duvar/kapı içi
+function regionOf(x, y){
+  const tx = Math.floor(x), ty = Math.floor(y);
+  if (ty === 6 || ty === 7 || ty === 5 || ty === 8) return 8;
+  return roomOfTile(tx, ty);
+}
+function spawnFor(num){ // num 1..8
+  const b = roomBase(num - 1);
+  return { x: b.x0 + 2.5, y: b.y0 + 1.5 };
+}
+function nearestInteract(p){
+  const d = (cx, cy) => Math.hypot(p.x - cx, p.y - cy);
+  // Telefon (kendi odasının)
+  for (let i = 0; i < 8; i++) {
+    const col = i % 4, row = i < 4 ? 0 : 1, ty = row === 0 ? 1 : 12;
+    if (d(col * 10 + 5, ty + 0.5) < 1.7) return { type: "phone", room: i };
+  }
+  return null;
+}
+
+// =====================================================================
+// DURUM
+// =====================================================================
+let peer = null, myId = null, isHost = false, hostConn = null;
+const conns = new Map();
+let room = null;             // host için otoriter durum; istemci için son yayın
+let myTask = null;           // {kind, word} | {kind:'code', clue} (yalnızca bana)
+let screen = "home";
+let pendingTimer = null;
+const me = { x: 3, y: 3 };
+const keys = {};
+let lastSend = 0, dirty = false, typing = false;
+let phoneOpen = false, phoneTab = "contacts", phoneWith = null;
+let myCallWith = null;
+let myHold = null, wireSel = [];
+let dmLog = {};              // partnerId -> [{me:true/false,text}]
+let keypadOpen = false;
+const remote = new Map();    // görsel interpolasyon: id -> {x,y}
+let bannerT = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const nowMs = () => Date.now();
+function show(id){
+  screen = id === "screenHome" ? "home" : "game";
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+}
+function setMsg(t){ $("homeMsg").textContent = t; }
+let toastT = null;
+function toast(t, ms = 1800){
+  const el = $("toast"); el.textContent = t; el.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), ms);
+}
+function banner(t, ms = 3000){
+  const el = $("banner"); el.innerHTML = t; el.style.display = "block";
+  clearTimeout(bannerT); bannerT = setTimeout(() => el.style.display = "none", ms);
+}
+function readName(){ return $("pName").value.trim().slice(0, 14); }
+function cleanName(n){ return String(n || "").trim().slice(0, 14) || ("Oyuncu" + Math.floor(10 + Math.random() * 90)); }
+function makeCode(){ let s = ""; for (let i = 0; i < 6; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return s; }
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// =====================================================================
+// AĞ
+// =====================================================================
+// =====================================================================
+// SES (PeerJS medya çağrısı) VE MİKROFON
+// =====================================================================
+let localStream = null, mediaCall = null, remoteCtx = null, silentS = null;
+function silentStream(){
+  if (!silentS) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    silentS = new AC().createMediaStreamDestination().stream;
+  }
+  return silentS;
+}
+function attachPeer(p){
+  p.on("call", call => { call.answer(localStream || silentStream()); setupMedia(call); });
+  p.on("error", () => {});
+}
+function setupMedia(call){
+  if (mediaCall) { try { mediaCall.close(); } catch {} }
+  mediaCall = call;
+  call.on("stream", s => playRemote(s));
+  call.on("close", () => { if (mediaCall === call) mediaCall = null; });
+}
+function startMediaCall(partnerId){
+  if (!peer || !partnerId) return;
+  setupMedia(peer.call(partnerId, localStream || silentStream()));
+}
+function playRemote(stream){
+  try {
+    if (remoteCtx) remoteCtx.close();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    remoteCtx = new AC();
+    const src = remoteCtx.createMediaStreamSource(stream);
+    const bp = remoteCtx.createBiquadFilter();   // telefon filtresi: 300-3400 Hz civarı
+    bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 0.8;
+    const g = remoteCtx.createGain(); g.gain.value = 1.4;
+    src.connect(bp); bp.connect(g); g.connect(remoteCtx.destination);
+    remoteCtx.resume().catch(() => {});
+  } catch (e) {}
+}
+function endMediaCall(){
+  if (mediaCall) { try { mediaCall.close(); } catch {} mediaCall = null; }
+  if (remoteCtx) { try { remoteCtx.close(); } catch {} remoteCtx = null; }
+}
+$("btnMic").onclick = async () => {
+  if (localStream) {
+    localStream.getTracks().forEach(t => t.stop());
+    localStream = null;
+    $("btnMic").textContent = "🎤 Mikrofonu aç (izin ister)";
+    return toast("Mikrofon kapatıldı");
+  }
+  try {
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    $("btnMic").textContent = "🎙️ Mikrofon açık";
+    toast("Mikrofon açıldı");
+  } catch (e) { toast("Mikrofon izni verilmedi."); }
+};
+
+// =====================================================================
+// KABLO VE HEDEF EŞLEŞTİRME GÖREVLERİ (istemci görünümü)
+// =====================================================================
+function renderTaskAlt(body){
+  const me_ = room.players.find(p => p.id === myId);
+  const done = !!(me_ && me_.solved);
+  let html = "";
+  if (room.roundKind === "wire") {
+    const colors = myTask && myTask.kind === "wire" ? myTask.colors : [];
+    html += `<p class="muted">Kablo: Sana verilen 3 rengi, sana telefonla söylenen sırayla kes.</p>`;
+    html += `<p>Renkler: <b>${colors.join(" · ") || "?"}</b></p>`;
+    html += `<p>Sıran: <b>${wireSel.join(" → ") || "(boş)"}</b></p>`;
+    html += `<div class="row">${colors.map(c => `<button class="btn ghost" data-wc="${c}" ${done ? "disabled" : ""}>${c}</button>`).join("")}</div>`;
+    html += `<div class="row" style="margin-top:8px"><button class="btn gold" id="btnWireGo" ${done ? "disabled" : ""}>Kes</button><button class="btn ghost" id="btnWireReset">Sıfırla</button></div>`;
+    if (myHold) html += `<p style="margin-top:12px;color:#ffc857">Bilgi: Oda ${myHold.forNum} için kesme sırası <b>${myHold.order.join(" → ")}</b>. Bunu o kişiye telefonla söyle.</p>`;
+    body.innerHTML = html;
+    body.querySelectorAll("[data-wc]").forEach(b => b.onclick = () => {
+      if (wireSel.length < 3 && !wireSel.includes(b.dataset.wc)) wireSel.push(b.dataset.wc);
+      renderPhone();
+    });
+    const go = $("btnWireGo") || body.querySelector("#btnWireGo");
+    if (go) go.onclick = () => {
+      if (wireSel.length !== 3) return toast("3 rengi sırala");
+      send({ type: "wire", order: [...wireSel] });
+      wireSel = []; renderPhone();
+    };
+    const rs = body.querySelector("#btnWireReset");
+    if (rs) rs.onclick = () => { wireSel = []; renderPhone(); };
+  } else {
+    const others = room.players.filter(p => p.id !== myId);
+    html += `<p class="muted">Eşleştirme: aranan profile sahip kişiyi bul ve eşleştir. Kartın: <b>${myTask && myTask.kind === "target" ? myTask.own.join(", ") : "?"}</b></p>`;
+    html += `<p>Aranan: <b>${myTask && myTask.kind === "target" ? myTask.wanted.join(", ") : "?"}</b></p>`;
+    html += others.map(p => `<button class="btn ghost" style="width:100%;margin-bottom:6px" data-match="${p.id}" ${done ? "disabled" : ""}>${esc(p.name)} (Oda ${p.num})</button>`).join("");
+    body.innerHTML = html;
+    body.querySelectorAll("[data-match]").forEach(b => b.onclick = () => send({ type: "match", target: b.dataset.match }));
+  }
+}
+
+// ---------- SUNUCU BAĞLANTISI (WebSocket) ----------
+// Oyun mantığı sunucuda çalışır; kurucunun sekmesi arka planda kalsa bile akış durmaz.
+// Başka bir yerden açıyorsan:  index.html?server=wss://sunucu-adresin
+// Netlify gibi statik bir yerden açıyorsan sunucu adresini buraya yaz, örn: "wss://scamline.onrender.com"
+// Boş bırakırsan oyun, açıldığı adresin sunucusuna bağlanır (Render/Railway'de tek parça kurulum).
+const DEFAULT_SERVER = "";
+const SERVER_URL = new URLSearchParams(location.search).get("server") || DEFAULT_SERVER ||
+  ((location.protocol === "https:" ? "wss://" : "ws://") + (location.host || "localhost:3000"));
+let ws = null;
+function send(m){ if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
+function destroyPeer(){
+  if (peer) { try { peer.destroy(); } catch {} }
+  peer = null;
+  if (ws) { const w = ws; ws = null; try { w.close(); } catch {} }
+}
+// PeerJS yalnızca sesli arama için kimlik verir; açılmazsa rastgele kimlik kullanılır.
+function getId(cb){
+  let done = false;
+  const rid = () => "u" + Math.random().toString(36).slice(2, 10);
+  const fin = id => { if (!done) { done = true; cb(id); } };
+  try {
+    const p = new Peer();
+    p.on("open", id => { if (done) { try { p.destroy(); } catch {} return; } peer = p; attachPeer(p); fin(id); });
+    p.on("error", () => fin(rid()));
+  } catch (e) { fin(rid()); }
+  setTimeout(() => fin(rid()), 4000);
+}
+function connect(first){
+  getId(id => {
+    myId = id; isHost = false;
+    const w = new WebSocket(SERVER_URL); ws = w;
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(() => { if (!room) { setMsg("Sunucuya bağlanılamadı."); destroyPeer(); } }, 10000);
+    w.onopen = () => send(Object.assign({ id }, first));
+    w.onmessage = e => { try { onMsg(JSON.parse(e.data)); } catch (err) {} };
+    w.onclose = () => { if (ws === w) { ws = null; if (room) toHome("Sunucu bağlantısı koptu."); else if (screen === "home") setMsg("Sunucuya bağlanılamadı."); } };
+    w.onerror = () => {};
+  });
+}
+$("btnCreate").onclick = () => { destroyPeer(); setMsg("Oda hazırlanıyor..."); connect({ type: "create", name: readName() }); };
+$("btnJoin").onclick = () => {
+  const code = $("pCode").value.trim().toUpperCase();
+  if (code.length !== 6) return setMsg("Lobi kodu 6 karakter olmalı.");
+  destroyPeer(); setMsg("Odaya bağlanılıyor...");
+  connect({ type: "join", code, name: readName() });
+};
+function toHome(msg){
+  room = null; isHost = false; myId = null; myTask = null;
+  clearTimeout(pendingTimer);
+  remote.clear(); dmLog = {};
+  closePhone(); closeKeypad(); endMediaCall();
+  ["endOv"].forEach(id => $(id).classList.remove("show"));
+  if (document.pointerLockElement) document.exitPointerLock();
+  destroyPeer();
+  show("screenHome");
+  setMsg(msg || "");
+}
+function leaveRoom(){ toHome("Odadan ayrıldın."); }
+$("btnEndHome").onclick = leaveRoom;
+$("btnStart").onclick = () => send({ type: "start" });
+function copyCode(){
+  if (!room) return;
+  const t = document.createElement("textarea"); t.value = room.code; t.style.position = "fixed"; t.style.opacity = "0";
+  document.body.appendChild(t); t.select();
+  try { document.execCommand("copy"); toast("Lobi kodu kopyalandı"); } catch {}
+  t.remove();
+}
+$("codeTxt").onclick = copyCode;
+
+// =====================================================================
+// MESAJ İŞLEME (istemci görünümü)
+// =====================================================================
+function onMsg(m){
+  switch (m.type) {
+    case "joined": clearTimeout(pendingTimer); show("screenGame"); break;
+    case "state": {
+      if (!isHost) { if (room && room.code !== m.room.code && room.code) return; room = m.room; }
+      else room = room; // host zaten sahip
+      onState();
+      break;
+    }
+    case "started": banner("Oyun başladı! Odana git ve telefonunu aç (E).", 3000); break;
+    case "task":
+      if (m.kind === "wire-hold") myHold = m; else myTask = m;
+      if (m.kind === "odd") toast(`Kelimen: ${m.word}. Diğerlerinin kelimesini telefonla öğren.`, 4000);
+      else if (m.kind === "code") toast(`Şifrenin ${m.pos}. hanesi: ${m.digit}`, 4500);
+      else toast("Görevin hazır. 📱 Görev sekmesine bak.", 3500);
+      break;
+    case "roundStart": banner(`<b>Tur ${m.round}/${ROUNDS}</b><br>${m.kind === "odd" ? "Farklı kelimeyi bul!" : "Kasa şifresini birleştir!"}`, 2600); break;
+    case "roundEnd": myTask = null; myHold = null; wireSel = []; banner(esc(m.text), 4000); break;
+    case "end": showEnd(); break;
+    case "dm": addDm(m); break;
+    case "ringing": showRinging(m); break;
+    case "callstart":
+      myCallWith = { id: m.partnerId, name: m.with, num: m.withNum };
+      if (m.role === "callee") startMediaCall(m.partnerId);
+      showCallBar();
+      toast(`Görüşme başladı: ${m.with}`, 2000);
+      break;
+    case "callend":
+      myCallWith = null; hideCallBar(); endMediaCall(); toast(m.why || "Görüşme bitti", 2000); break;
+    case "info": toast(m.msg, 2200); break;
+    case "submitRes":
+      $("keyMsg").textContent = m.msg;
+      if (m.ok) setTimeout(closeKeypad, 1200);
+      break;
+    case "error": if (screen === "home") { setMsg(m.msg); destroyPeer(); } else toast(m.msg); break;
+    case "close": toHome("Kurucu odayı kapattı."); break;
+  }
+}
+function onState(){
+  if (!room) return;
+  $("codeTxt").textContent = room.code;
+  // Kendi konumunu sunucu düzeltmesine göre al (ışınlanma vb.)
+  const me_ = room.players.find(p => p.id === myId);
+  if (me_ && Math.hypot(me_.x - me.x, me_.y - me.y) > 1.2) { me.x = me_.x; me.y = me_.y; }
+  if (room.status === "lobby") { $("lobbyPanel").classList.remove("hidden"); $("lobbyTop").style.display = "block"; $("lobbyCodeTxt").textContent = room.code; }
+  else { $("lobbyPanel").classList.add("hidden"); $("lobbyTop").style.display = "none"; }
+  renderLobby();
+  renderHud();
+  if (phoneOpen) renderPhone();
+  if (room.status === "end" && !$("endOv").classList.contains("show")) showEnd();
+}
+function renderLobby(){
+  if (room.status !== "lobby") return;
+  const amHost = room.hostId === myId;
+  $("lobbyList").innerHTML = room.players.map(p =>
+    `<div class="p"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}${p.id === room.hostId ? " 👑" : ""}${p.id === myId ? " <span class='muted' style='margin:0;font-size:12px'>(sen)</span>" : ""}</div>`).join("");
+  $("lobbyHint").textContent = amHost
+    ? (room.players.length < MIN_PLAYERS ? `Başlatmak için en az ${MIN_PLAYERS} oyuncu gerekli.` : "Hazırsın. Başlatabilirsin.")
+    : "Kurucunun başlatması bekleniyor...";
+  $("btnStart").hidden = !amHost;
+  $("btnStart").disabled = room.players.length < MIN_PLAYERS;
+}
+function renderHud(){
+  const st = room.status;
+  $("stateTxt").textContent = st === "lobby" ? "· LOBİ" : st === "end" ? "· BİTTİ" : room.intermission > 0 ? "· ARA" : "· TUR";
+  if (st === "play") {
+    $("roundTxt").textContent = `Tur ${room.round}/${ROUNDS} · ${room.roundKind === "odd" ? "Farklı Olan" : "Kasa Şifresi"} · ${room.intermission > 0 ? `Sonraki tur ${room.intermission}s` : `Kalan ${room.timeLeft}s`}`;
+  } else $("roundTxt").textContent = "";
+  let task = "";
+  if (myTask && st === "play" && room.intermission === 0) {
+    if (myTask.kind === "odd") task = room.roundData && room.roundData.active ? "Görev: telefonla farklı kelimeyi bul, Görev sekmesinden oyla" : "";
+    else task = room.roundData && room.roundData.active ? "Görev: 📱 telefonu aç, Görev sekmesine bak" : "";
+  }
+  $("taskTxt").textContent = task;
+  $("scores").innerHTML = room.players.slice().sort((a, b) => b.score - a.score).map(p =>
+    `<div><span><span class="dot" style="background:${p.color}"></span>${esc(p.name)} <span class="muted" style="margin:0">#${p.num}</span></span><b>${p.score}</b></div>`).join("");
+}
+
+// =====================================================================
+// TELEFON
+// =====================================================================
+function openPhone(){
+  phoneOpen = true; $("phone").classList.add("open");
+  try { document.exitPointerLock(); } catch (e) {}   // fare serbest kalır, telefonla etkileşime girilir
+  renderPhone();
+}
+function closePhone(){ phoneOpen = false; $("phone").classList.remove("open"); $("phoneInp").classList.add("hidden"); }
+$("btnPhoneClose").onclick = closePhone;
+$("tabContacts").onclick = () => setTab("contacts");
+$("tabChat").onclick = () => setTab("chat");
+$("tabTask").onclick = () => setTab("task");
+function setTab(t){
+  phoneTab = t;
+  ["Contacts","Chat","Task"].forEach(n => $("tab" + n).classList.toggle("on", n.toLowerCase() === t));
+  renderPhone();
+}
+function renderPhone(){
+  if (!room) return;
+  const body = $("phoneBody");
+  $("phoneInp").classList.toggle("hidden", !(phoneTab === "chat" && phoneWith));
+  if (phoneTab === "contacts") {
+    const others = room.players.filter(p => p.id !== myId);
+    body.innerHTML = others.map(p => `
+      <div class="contact">
+        <span class="dot" style="background:${p.color}"></span>
+        <div class="info"><b>${esc(p.name)}</b><br><small>Oda ${p.num}</small></div>
+        <button class="btn" data-msg="${p.id}" style="padding:6px 8px">💬</button>
+        <button class="btn gold" data-ring="${p.id}" style="padding:6px 8px">📞</button>
+      </div>`).join("") || `<p class="muted">Kimse yok.</p>`;
+    body.querySelectorAll("[data-msg]").forEach(b => b.onclick = () => { phoneWith = b.dataset.msg; setTab("chat"); });
+    body.querySelectorAll("[data-ring]").forEach(b => b.onclick = () => send({ type: "ring", to: b.dataset.ring }));
+  } else if (phoneTab === "chat") {
+    if (!phoneWith) { body.innerHTML = `<p class="muted">Rehberden bir kişi seç.</p>`; return; }
+    const p = room.players.find(x => x.id === phoneWith);
+    const log = dmLog[phoneWith] || [];
+    body.innerHTML = `<b>${p ? esc(p.name) : "?"}</b> <span class="muted" style="margin:0">Oda ${p ? p.num : "?"}</span>
+      <div class="chat-box" style="margin-top:8px">${log.map(l => `<div class="bub ${l.me ? "me" : "them"}">${esc(l.text)}</div>`).join("")}</div>`;
+    body.scrollTop = body.scrollHeight;
+  } else { // görev
+    if (!room.roundData || !room.roundData.active || room.status !== "play") {
+      body.innerHTML = `<p class="muted">Şu an aktif bir görev yok.</p>`; return;
+    }
+    if (room.roundKind === "wire" || room.roundKind === "target") { renderTaskAlt(body); return; }
+    if (room.roundKind === "odd") {
+      const me_ = room.players.find(p => p.id === myId);
+      body.innerHTML = `<p class="muted">Kelimen: <b>${esc(myTask && myTask.kind === "odd" ? myTask.word : "?")}</b></p>
+        <p class="muted">Farklı olanı seç. Doğru bilenler +2, farklı olan yakalanmazsa +3.</p>
+        ${me_ && me_.voted ? `<p style="color:#3ee0c4">Oyun kaydedildi.</p>` : ""}
+        ${room.players.filter(p => p.id !== myId).map(p => `<button class="btn ghost" style="width:100%;margin-bottom:6px" data-vote="${p.id}" ${me_ && me_.voted ? "disabled" : ""}>${esc(p.name)} (Oda ${p.num})</button>`).join("")}
+        <button class="btn ghost" style="width:100%" data-vote="skip" ${me_ && me_.voted ? "disabled" : ""}>Pas</button>`;
+      body.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => send({ type: "vote", target: b.dataset.vote }));
+    } else {
+      body.innerHTML = `<p class="muted">Kasa şifresi: 4 hane. Her oyuncunun bir ipucu var. Diğer odaları ara ve ipuçlarını topla, sonra aşağıdaki düğmeyle şifreyi gir.</p>
+        <p>İpucun: <b>${myTask && myTask.kind === "code" ? `Şifrenin ${myTask.pos}. hanesi ${myTask.digit}` : "?"}</b></p>${myTask && myTask.kind === "code" ? '<button class="btn gold" id="btnOpenKeypad" style="width:100%;margin-top:8px">🔐 Kasa şifresini gir</button>' : ""}`;
+    }
+  }
+}
+$("btnSendDm").onclick = sendDm;
+$("phoneText").addEventListener("keydown", e => { if (e.key === "Enter") sendDm(); e.stopPropagation(); });
+function sendDm(){
+  const t = $("phoneText").value.trim();
+  if (!t || !phoneWith) return;
+  send({ type: "dm", to: phoneWith, text: t });
+  $("phoneText").value = "";
+}
+function addDm(m){
+  const partner = m.self ? m.to : m.from;
+  (dmLog[partner] = dmLog[partner] || []).push({ me: !!m.self, text: (m.self ? "" : `${m.fromName}: `) + m.text });
+  if (phoneOpen && phoneTab === "chat" && phoneWith === partner) renderPhone();
+  if (!m.self && !(phoneOpen && phoneWith === partner)) toast(`💬 ${m.fromName}: ${m.text}`, 2200);
+}
+let ringing = null;
+function showRinging(m){
+  ringing = m;
+  const bar = $("callBar");
+  bar.style.display = "block";
+  bar.innerHTML = `📞 <b>${esc(m.fromName)}</b> (Oda ${m.fromNum}) arıyor
+    <div class="row" style="margin-top:6px"><button class="btn" id="btnAccept">Aç</button><button class="btn warn" id="btnDecline">Reddet</button></div>`;
+  $("btnAccept").onclick = () => { send({ type: "accept", from: m.from }); ringing = null; };
+  $("btnDecline").onclick = () => { send({ type: "decline", from: m.from }); bar.style.display = "none"; ringing = null; };
+  setTimeout(() => { if (ringing === m) { bar.style.display = "none"; ringing = null; } }, 20000);
+}
+function showCallBar(){
+  const bar = $("callBar");
+  bar.style.display = "block";
+  bar.innerHTML = `🟢 Görüşmede: <b>${esc(myCallWith ? myCallWith.name : "?")}</b>
+    <div class="muted" style="margin:4px 0 0;font-size:12px">Sesli sohbet ikinci fazda eklenecek. Şimdilik mesajlaşabilirsin.</div>
+    <div class="row" style="margin-top:6px"><button class="btn warn" id="btnHang">Kapat</button></div>`;
+  $("btnHang").onclick = () => send({ type: "hang" });
+}
+function hideCallBar(){ $("callBar").style.display = "none"; }
+function closeKeypad(){ keypadOpen = false; $("keypad").classList.remove("show"); }
+
+// =====================================================================
+// KASA ŞİFRESİ (masa etkileşimi)
+// =====================================================================
+document.addEventListener("click", e => { if (e.target && e.target.id === "btnOpenKeypad") { closePhone(); openKeypad(); } });
+function openKeypad(){
+  keypadOpen = true;
+  $("keypad").classList.add("show");
+  $("keyMsg").textContent = "";
+  $("keyClue").textContent = myTask && myTask.kind === "code" ? `İpucun: ${myTask.pos}. hane = ${myTask.digit}` : "";
+  document.querySelectorAll(".kd").forEach(i => i.value = "");
+  setTimeout(() => document.querySelector(".kd").focus(), 0);
+}
+$("btnKeyClose").onclick = closeKeypad;
+$("btnKeySubmit").onclick = () => {
+  const d = [...document.querySelectorAll(".kd")].map(i => i.value).join("");
+  if (!/^\d{4}$/.test(d)) return ($("keyMsg").textContent = "4 hane gir.");
+  send({ type: "submit", digits: d });
+};
+document.querySelectorAll(".kd").forEach((inp, idx, all) => {
+  inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 1); if (inp.value && all[idx + 1]) all[idx + 1].focus(); });
+  inp.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") $("btnKeySubmit").click(); if (e.key === "Escape") closeKeypad(); });
+});
+
+// =====================================================================
+// OYUN SONU
+// =====================================================================
+function showEnd(){
+  if (!room || !room.endInfo) return;
+  const top = room.endInfo.ranking[0];
+  $("endTitle").textContent = `🏆 Kazanan: ${top ? top.name : "?"} (${top ? top.score : 0} puan)`;
+  $("endList").innerHTML = room.endInfo.ranking.map((r, i) =>
+    `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1d1a3a"><span>${i + 1}. ${esc(r.name)}</span><b>${r.score}</b></div>`).join("");
+  $("endOv").classList.add("show");
+}
+
+// =====================================================================
+// GİRDİ
+// =====================================================================
+addEventListener("keydown", e => {
+  if (screen !== "game" || typing) return;
+  if (e.target && e.target.tagName === "INPUT") return;
+  keys[e.code] = true;
+  if (e.code === "KeyE") {
+    e.preventDefault();
+    if (keypadOpen) return;
+    const t = room && nearestInteract(me);
+    if (!t) return;
+    const my = room.players.find(p => p.id === myId);
+    if (t.type === "phone" && my && my.num - 1 === t.room) { phoneOpen ? closePhone() : openPhone(); }
+    else if (t.type === "phone") toast("Bu telefon sadece kendi odanda.");
+  }
+  if (e.code === "Escape") { if (keypadOpen) closeKeypad(); else if (phoneOpen) closePhone(); }
+  if (e.code === "KeyT") { e.preventDefault(); }
+});
+addEventListener("keyup", e => { keys[e.code] = false; });
+
+// =====================================================================
+// ÇİZİM
+// =====================================================================
+const cv = $("cv");
+// ---------- LOBİ KUTUSU (oyun mantığı; koordinatlar harita ile aynı) ----------
+const LOBBY = { x0: 4, y0: 2, x1: 38, y1: 12, cx: 21, cy: 7 };   // 34 x 10 m, uzunlamasına
+function inLobby(x, y){
+  return x >= LOBBY.x0 + RAD && x <= LOBBY.x1 - RAD && y >= LOBBY.y0 + RAD && y <= LOBBY.y1 - RAD;
+}
+function walkable(x, y){ return room && room.status === "lobby" ? inLobby(x, y) : canStand(x, y); }
+
+// ---------- 3D SAHNE (birinci şahıs) ----------
+// Harita x -> dünya x, harita y -> dünya z. 1 birim = 1 metre.
+const EYE = 1.55, WALL_H = 2.4;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07060f);
+scene.fog = new THREE.Fog(0x07060f, 12, 30);
+const cam3 = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.05, 80);
+const ren3 = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+ren3.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+ren3.setSize(innerWidth, innerHeight, false);
+addEventListener("resize", () => {
+  ren3.setSize(innerWidth, innerHeight, false);
+  cam3.aspect = innerWidth / innerHeight; cam3.updateProjectionMatrix();
+});
+const amb = new THREE.AmbientLight(0xffffff, 0.6); scene.add(amb);
+const sun = new THREE.DirectionalLight(0xfff1dc, 0.35); sun.position.set(8, 22, 6); scene.add(sun);
+const lampLight = new THREE.PointLight(0xffd9a0, 2.0, 9, 2); scene.add(lampLight);
+
+const lobbyGroup = new THREE.Group(); scene.add(lobbyGroup);
+const mapGroup = new THREE.Group(); scene.add(mapGroup);
+const fogCells = [], doorMeshes = [], deskMeshes = [[], [], [], [], [], [], [], []];
+const roomLabels = [];
+let corridorLabel = null, lastFogKey = null;
+const GEO_FLOOR = new THREE.BoxGeometry(1, 0.1, 1);
+const GEO_WALL = new THREE.BoxGeometry(1, WALL_H, 1);
+const GEO_CEIL = new THREE.BoxGeometry(1, 0.08, 1);
+
+// Dokular (kanvas ile üretilir: ahşap kaplama, kare kare zemin)
+function rgbOf(c, k){ return `rgb(${Math.round(Math.min(255, c[0] * k))},${Math.round(Math.min(255, c[1] * k))},${Math.round(Math.min(255, c[2] * k))})`; }
+function woodTexture(c, planks){
+  const cv2 = document.createElement("canvas"); cv2.width = 256; cv2.height = 256;
+  const g = cv2.getContext("2d");
+  const ph = 256 / planks;
+  for (let i = 0; i < planks; i++) {
+    const k = 0.82 + Math.random() * 0.3, y0 = i * ph;
+    g.fillStyle = rgbOf(c, k); g.fillRect(0, y0, 256, ph);
+    for (let j = 0; j < 10; j++) {
+      const y = y0 + Math.random() * ph;
+      g.strokeStyle = `rgba(20,10,4,${(0.08 + Math.random() * 0.14).toFixed(3)})`;
+      g.lineWidth = 0.8 + Math.random() * 1.2;
+      g.beginPath(); g.moveTo(0, y);
+      g.bezierCurveTo(70, y + (Math.random() - 0.5) * 6, 180, y + (Math.random() - 0.5) * 6, 256, y);
+      g.stroke();
+    }
+    g.fillStyle = "#0b0603"; g.fillRect(0, y0, 256, 2);
+    g.fillRect(20 + Math.random() * 200, y0, 2, ph);
+  }
+  const t = new THREE.CanvasTexture(cv2);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  return t;
+}
+function checkerTexture(){
+  const cv2 = document.createElement("canvas"); cv2.width = 256; cv2.height = 256;
+  const g = cv2.getContext("2d");
+  g.fillStyle = "#d9c4a0"; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "#6f4c2e"; g.fillRect(0, 0, 128, 128); g.fillRect(128, 128, 128, 128);
+  g.strokeStyle = "#2a1a0e"; g.lineWidth = 3; g.strokeRect(0, 0, 256, 256);
+  g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 256); g.moveTo(0, 128); g.lineTo(256, 128); g.stroke();
+  const t = new THREE.CanvasTexture(cv2);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  return t;
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+function mk(w, h, draw, rx = 1, ry = 1){
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.repeat.set(rx, ry);
+  return t;
+}
+function speck(g, w, h, n, a, dark = true){
+  for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${dark ? 0 : 255},${dark ? 0 : 255},${dark ? 0 : 255},${rnd(0, a).toFixed(3)})`; g.fillRect(rnd(0, w), rnd(0, h), rnd(1, 3), rnd(1, 3)); }
+}
+function reTex(t, rx, ry){ const c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); return c; }
+function grad(g, x0, y0, x1, y1, c0, c1, w, h){ const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, c0); q.addColorStop(1, c1); g.fillStyle = q; g.fillRect(0, 0, w, h); }
+const TEX = {
+  // Ofis: duvar kağıdı + lambri + süpürgelik + tavan silmesi
+  wall: mk(256, 512, (g, w, h) => {
+    g.fillStyle = "#cbb38a"; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 32) { g.fillStyle = "rgba(110,70,35,.10)"; g.fillRect(x, 0, 16, h); }
+    speck(g, w, h, 1400, .07);
+    const wy = h * .62;
+    g.fillStyle = "#4a2f1c"; g.fillRect(0, wy, w, h - wy);
+    g.strokeStyle = "#2a190d"; g.lineWidth = 5; g.strokeRect(16, wy + 22, w - 32, h - wy - 62);
+    g.strokeStyle = "rgba(255,200,140,.18)"; g.lineWidth = 2; g.strokeRect(22, wy + 28, w - 44, h - wy - 74);
+    g.fillStyle = "#7a5733"; g.fillRect(0, wy - 8, w, 10);
+    g.fillStyle = "#24150a"; g.fillRect(0, h - 28, w, 28);
+    g.fillStyle = "#eadfc4"; g.fillRect(0, 0, w, 16); g.fillStyle = "#b9a77f"; g.fillRect(0, 16, w, 4);
+    grad(g, 0, 0, 0, h * .45, "rgba(0,0,0,.30)", "rgba(0,0,0,0)", w, h * .45);
+  }),
+  // Ahşap parke
+  floor: mk(256, 256, (g, w, h) => {
+    const rows = 4, rh = h / rows;
+    for (let r = 0; r < rows; r++) {
+      let x = -rnd(0, 90);
+      while (x < w) {
+        const bw = rnd(100, 180), k = rnd(.8, 1.15);
+        g.fillStyle = rgbOf([128, 82, 46], k); g.fillRect(x, r * rh, bw, rh);
+        for (let q = 0; q < 6; q++) { g.strokeStyle = `rgba(40,20,8,${rnd(.05, .2).toFixed(3)})`; g.lineWidth = rnd(.6, 1.5); const y = r * rh + rnd(2, rh - 2); g.beginPath(); g.moveTo(x, y); g.lineTo(x + bw, y + rnd(-3, 3)); g.stroke(); }
+        g.fillStyle = "rgba(10,5,2,.75)"; g.fillRect(x, r * rh, 2, rh);
+        x += bw;
+      }
+      g.fillStyle = "rgba(10,5,2,.75)"; g.fillRect(0, r * rh, w, 2);
+    }
+    grad(g, 0, 0, w, h, "rgba(255,230,190,.10)", "rgba(0,0,0,.12)", w, h);
+  }),
+  // Akustik tavan
+  ceil: mk(256, 256, (g, w, h) => {
+    g.fillStyle = "#d6d2c4"; g.fillRect(0, 0, w, h);
+    speck(g, w, h, 1800, .18);
+    g.strokeStyle = "#8d887a"; g.lineWidth = 5; g.strokeRect(0, 0, w, h);
+    g.strokeStyle = "rgba(0,0,0,.12)"; g.lineWidth = 2; g.strokeRect(10, 10, w - 20, h - 20);
+  }),
+  desk: woodTexture([132, 88, 50], 3),
+  door: woodTexture([150, 102, 60], 3),
+};
+// Lobi: solgun yeşil perde duvar, lekeli halı, karanlık tavan
+const LT = {
+  wall: mk(512, 512, (g, w, h) => {
+    g.fillStyle = "#21402f"; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x++) {
+      const sn = Math.sin(x / w * Math.PI * 2 * 8) + .25 * Math.sin(x / w * Math.PI * 2 * 21);
+      g.fillStyle = sn > 0 ? `rgba(150,225,170,${(sn * .09).toFixed(3)})` : `rgba(0,0,0,${(-sn * .32).toFixed(3)})`;
+      g.fillRect(x, 0, 1, h);
+    }
+    for (let i = 0; i < 40; i++) { const x = rnd(0, w); grad2(g, x, rnd(0, h * .5), rnd(6, 22), rnd(80, 260)); }
+    speck(g, w, h, 2500, .10);
+    grad(g, 0, 0, 0, h * .3, "rgba(0,0,0,.55)", "rgba(0,0,0,0)", w, h * .3);
+    grad(g, 0, h * .7, 0, h, "rgba(0,0,0,0)", "rgba(0,0,0,.45)", w, h); g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(0, h * .7, w, h * .3); 
+    g.fillStyle = "#0e1a13"; g.fillRect(0, h - 34, w, 34); g.fillStyle = "#3d5a47"; g.fillRect(0, h - 36, w, 3);
+  }, 1, 1),
+  floor: mk(512, 512, (g, w, h) => {
+    g.fillStyle = "#5b4d41"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) {
+      const x = rnd(0, w), y = rnd(0, h), r = rnd(20, 90), q = g.createRadialGradient(x, y, 0, x, y, r);
+      const c = Math.random() < .5 ? "70,85,60" : "40,30,24";
+      q.addColorStop(0, `rgba(${c},${rnd(.12, .32).toFixed(2)})`); q.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    speck(g, w, h, 9000, .22); speck(g, w, h, 5000, .10, false);
+  }),
+  ceil: mk(256, 256, (g, w, h) => { g.fillStyle = "#101a15"; g.fillRect(0, 0, w, h); speck(g, w, h, 900, .25, false); }),
+};
+function grad2(g, x, y, w, len){ const q = g.createLinearGradient(0, y, 0, y + len); q.addColorStop(0, "rgba(0,0,0,.28)"); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(x, y, w, len); }
+function boardTex(){
+  return mk(512, 320, (g, w, h) => {
+    g.fillStyle = "#6b4a2c"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#17352a"; g.fillRect(14, 14, w - 28, h - 28); speck(g, w, h, 700, .10, false);
+    const cols = ["#f2e36b", "#ffffff", "#8fe3ff", "#ff9ab8"]; g.lineCap = "round";
+    for (let q = 0; q < 14; q++) {
+      g.strokeStyle = cols[q % 4]; g.lineWidth = rnd(2, 4); g.beginPath();
+      let x = rnd(40, w - 40), y = rnd(40, h - 40); g.moveTo(x, y);
+      for (let k = 0; k < 6; k++) { x = clamp(x + rnd(-60, 60), 30, w - 30); y = clamp(y + rnd(-40, 40), 30, h - 30); g.lineTo(x, y); }
+      g.stroke();
+    }
+    for (let q = 0; q < 3; q++) {
+      const x = rnd(70, w - 70), y = rnd(70, h - 70), r = rnd(18, 30);
+      g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+      g.beginPath(); g.arc(x, y + 4, r * .55, .1, Math.PI - .1); g.stroke();
+      g.fillStyle = "#fff"; g.fillRect(x - r * .4, y - r * .3, 4, 4); g.fillRect(x + r * .3, y - r * .3, 4, 4);
+    }
+    g.fillStyle = "#fff"; g.font = "bold 34px sans-serif"; g.fillText(["WOW", "HA HA", "SCAM!", "?!?"][Math.floor(rnd(0, 4))], rnd(40, w - 150), rnd(70, h - 30));
+  });
+}
+
+function labelSprite(text, color, scaleX){
+  const c = document.createElement("canvas"); c.width = 512; c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = "#0a0820aa"; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = color; g.font = "bold 58px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(text, 256, 66);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+  sp.scale.set(scaleX, scaleX / 4, 1);
+  return sp;
+}
+function std(opts){ return new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.8 }, opts)); }
+// Parçayı sahneye ekler ve sis (fog of war) listesine kaydeder
+function addMesh(parent, geo, mat, x, y, z, reg){
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z); parent.add(m);
+  fogCells.push({ mesh: m, reg, base: mat.color.clone() });
+  return m;
+}
+
+const LH = 3.2;
+let startPanel = null, startFrame = null, startAimed = false;
+const aimRay = new THREE.Raycaster();
+function buildLobby(){
+  const w = LOBBY.x1 - LOBBY.x0, h = LOBBY.y1 - LOBBY.y0, cx = LOBBY.cx, cz = (LOBBY.y0 + LOBBY.y1) / 2;
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); lobbyGroup.add(m); return m; };
+  add(new THREE.PlaneGeometry(w, h), std({ map: reTex(LT.floor, w / 3, h / 3), roughness: .95 }), cx, 0, cz, -Math.PI / 2);
+  add(new THREE.PlaneGeometry(w, h), std({ map: reTex(LT.ceil, w / 2, h / 2) }), cx, LH, cz, Math.PI / 2);
+  const wm = len => std({ map: reTex(LT.wall, len / 3, 1), roughness: .9 });
+  add(new THREE.PlaneGeometry(w, LH), wm(w), cx, LH / 2, LOBBY.y0, 0, 0);
+  add(new THREE.PlaneGeometry(w, LH), wm(w), cx, LH / 2, LOBBY.y1, 0, Math.PI);
+  add(new THREE.PlaneGeometry(h, LH), wm(h), LOBBY.x0, LH / 2, cz, 0, Math.PI / 2);
+  add(new THREE.PlaneGeometry(h, LH), wm(h), LOBBY.x1, LH / 2, cz, 0, -Math.PI / 2);
+  // Tavandan sarkan damlalar
+  const dm = std({ color: 0x14231b, roughness: .9 });
+  const drip = (x, z) => { const l = rnd(.3, .9); add(new THREE.ConeGeometry(rnd(.1, .22), l, 6), dm, x, LH - l / 2, z, Math.PI, 0); };
+  for (let x = LOBBY.x0 + .5; x < LOBBY.x1; x += rnd(.8, 1.4)) { drip(x, LOBBY.y0 + .12); drip(x, LOBBY.y1 - .12); }
+  for (let z = LOBBY.y0 + 1; z < LOBBY.y1 - .5; z += rnd(.8, 1.4)) { drip(LOBBY.x0 + .12, z); drip(LOBBY.x1 - .12, z); }
+  // Karatahtalar
+  const board = (x, z, ry, bw = 2.4) => add(new THREE.PlaneGeometry(bw, bw * .625), std({ map: boardTex(), roughness: .8 }), x, 1.75, z, 0, ry);
+  [-12, -7, 7, 12].forEach(d => board(cx + d, LOBBY.y0 + .03, 0));
+  [-12, -4, 4, 12].forEach(d => board(cx + d, LOBBY.y1 - .03, Math.PI));
+  board(LOBBY.x0 + .03, cz, Math.PI / 2, 3); board(LOBBY.x1 - .03, cz, -Math.PI / 2, 3);
+  // Tavan lambaları + ışıklar
+  for (let i = 0; i < 5; i++) {
+    const x = LOBBY.x0 + w * (i + .5) / 5;
+    add(new THREE.BoxGeometry(1.4, .06, .4), new THREE.MeshBasicMaterial({ color: 0xe6f5d8 }), x, LH - .04, cz);
+    const pl = new THREE.PointLight(0xd8f0c8, 1.0, 14, 2); pl.position.set(x, LH - .5, cz); lobbyGroup.add(pl);
+  }
+  // Duvardaki BAŞLAT paneli
+  const zz = LOBBY.y0 + .09;
+  startPanel = add(new THREE.BoxGeometry(1.5, 1.05, .1), std({ color: 0x23262b, metalness: .6, roughness: .4 }), cx, 1.5, zz);
+  add(new THREE.CylinderGeometry(.3, .34, .12, 28), std({ color: 0xd8202a, emissive: 0x7a0a10, roughness: .3 }), cx, 1.5, zz + .09, Math.PI / 2);
+  const lab = labelSprite("BAŞLAT", "#ffc857", 1.6); lab.position.set(cx, 2.35, zz + .1); lobbyGroup.add(lab);
+  startFrame = new THREE.Group(); startFrame.visible = false; lobbyGroup.add(startFrame);
+  const ym = new THREE.MeshBasicMaterial({ color: 0xffd23a });
+  [[1.8, .09, 0, .6], [1.8, .09, 0, -.6], [.09, 1.29, .85, 0], [.09, 1.29, -.85, 0]].forEach(([bw, bh, ox, oy]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, .08), ym); m.position.set(cx + ox, 1.5 + oy, zz + .06); startFrame.add(m);
+  });
+}
+
+function regionOfTile(tx, ty){
+  if (ty >= 5 && ty <= 8) return 8;
+  return roomOfTile(tx, ty);
+}
+
+// Ev telefonu: kırmızı gövde, ahize, zil ve kadran (masanın üstünde)
+function buildRedPhone(x, z, reg){
+  const red = () => std({ color: 0xc4161c, roughness: 0.35, metalness: 0.1 });
+  const part = (geo, mat, px, py, pz, rx = 0, rz = 0) => {
+    const m = addMesh(mapGroup, geo, mat, x + px, 0.8 + py, z + pz, reg);
+    m.rotation.set(rx, 0, rz); return m;
+  };
+  part(new THREE.BoxGeometry(0.34, 0.07, 0.26), red(), 0, 0.035, 0);                       // gövde
+  part(new THREE.BoxGeometry(0.08, 0.1, 0.08), red(), -0.12, 0.12, -0.08);                 // ahize yuvası
+  part(new THREE.BoxGeometry(0.08, 0.1, 0.08), red(), 0.12, 0.12, -0.08);
+  part(new THREE.CylinderGeometry(0.045, 0.045, 0.36, 14), red(), 0, 0.19, -0.08, 0, Math.PI / 2); // ahize
+  part(new THREE.SphereGeometry(0.065, 12, 10), red(), -0.18, 0.19, -0.08);
+  part(new THREE.SphereGeometry(0.065, 12, 10), red(), 0.18, 0.19, -0.08);
+  part(new THREE.CylinderGeometry(0.09, 0.09, 0.012, 20), std({ color: 0x111111, roughness: 0.5 }), 0, 0.075, 0.05); // kadran
+}
+
+function buildMap(){
+  for (let ty = 0; ty < H; ty++) for (let tx = 0; tx < W; tx++) {
+    const t = GRID[ty][tx], reg = regionOfTile(tx, ty), cx = tx + 0.5, cz = ty + 0.5;
+    if (t === 1) { addMesh(mapGroup, GEO_WALL, std({ map: TEX.wall }), cx, WALL_H / 2, cz, reg); continue; }
+    addMesh(mapGroup, GEO_FLOOR, std({ map: TEX.floor, roughness: 0.6 }), cx, -0.05, cz, reg);
+    addMesh(mapGroup, GEO_CEIL, std({ map: TEX.ceil }), cx, WALL_H + 0.04, cz, reg);
+    if (t === 2) doorMeshes.push(addMesh(mapGroup, GEO_WALL, std({ map: TEX.door }), cx, WALL_H / 2, cz, reg));
+    if (t === 3 && tx % 10 === 3) {
+      // Masa: tek parça, odanın arka duvarına bitişik (y = 1 üst oda, y = 12 alt oda)
+      const col = Math.floor(tx / 10), ri = roomOfTile(tx, ty);
+      deskMeshes[ri].push(addMesh(mapGroup, new THREE.BoxGeometry(4, 0.8, 0.98), std({ map: TEX.desk, roughness: 0.6 }), col * 10 + 5, 0.4, cz, reg));
+      buildRedPhone(col * 10 + 5, cz, reg);
+    }
+    if (t === 5) addMesh(mapGroup, new THREE.BoxGeometry(0.9, 1.0, 0.9), std({ color: 0xb8912e, metalness: 0.4, roughness: 0.4 }), cx, 0.5, cz, reg);
+  }
+  for (let i = 0; i < 8; i++) {
+    const b = roomBase(i);
+    const s = labelSprite(`ODA ${i + 1}`, "#3ee0c4", 3.2);
+    s.position.set(b.x0 + 5, 2.0, b.y0 + 2.2); s.visible = false; scene.add(s); roomLabels.push(s);
+  }
+  corridorLabel = labelSprite("KORİDOR", "#ffc857", 3.2);
+  corridorLabel.position.set(20, 2.0, 7); corridorLabel.visible = false; scene.add(corridorLabel);
+}
+buildLobby();
+buildMap();
+
+function applyFog(key){
+  for (const c of fogCells) {
+    const f = (c.reg === -1 || c.reg === key) ? 1 : 0.18;
+    c.mesh.material.color.copy(c.base).multiplyScalar(f);
+  }
+}
+
+// ---------- OYUNCULAR ----------
+const playerObjs = new Map();
+function makePlayer(p){
+  const g = new THREE.Group();
+  const col = new THREE.Color(p.color);
+  const suit = std({ color: 0x1e2742, roughness: 0.6 }), dark = std({ color: 0x0c0e14, roughness: 0.5 });
+  const part = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
+  part(new THREE.CylinderGeometry(0.22, 0.27, 0.62, 14), suit, 0, 0.78, 0);
+  part(new THREE.BoxGeometry(0.1, 0.26, 0.02), std({ color: col, emissive: col, emissiveIntensity: 0.5 }), 0, 0.85, -0.25);
+  part(new THREE.BoxGeometry(0.13, 0.5, 0.16), suit, -0.1, 0.25, 0); part(new THREE.BoxGeometry(0.13, 0.5, 0.16), suit, 0.1, 0.25, 0);
+  part(new THREE.BoxGeometry(0.15, 0.08, 0.26), dark, -0.1, 0.04, -0.03); part(new THREE.BoxGeometry(0.15, 0.08, 0.26), dark, 0.1, 0.04, -0.03);
+  part(new THREE.BoxGeometry(0.1, 0.5, 0.12), suit, -0.31, 0.8, 0); part(new THREE.BoxGeometry(0.1, 0.5, 0.12), suit, 0.31, 0.8, 0);
+  part(new THREE.SphereGeometry(0.2, 18, 14), dark, 0, 1.28, 0);
+  part(new THREE.BoxGeometry(0.26, 0.15, 0.04), new THREE.MeshBasicMaterial({ color: 0xf4f7ff }), 0, 1.28, -0.18);
+  part(new THREE.BoxGeometry(0.04, 0.06, 0.02), dark, -0.06, 1.3, -0.205); part(new THREE.BoxGeometry(0.04, 0.06, 0.02), dark, 0.06, 1.3, -0.205);
+  const label = labelSprite(p.name + (p.id === room.hostId ? " 👑" : ""), "#f1eeff", 2.2);
+  label.position.y = 1.85; g.add(label);
+  scene.add(g);
+  return { group: g, face: 0, px: null, pz: null };
+}
+
+// ---------- KAMERA (birinci şahıs; fare ile bakış) ----------
+let yaw = 0, pitch = 0;   // yaw 0 = harita yukarısı (-z); W bu yöne gider
+function camFP(){
+  const cp = Math.cos(pitch);
+  cam3.position.set(me.x, EYE, me.y);
+  cam3.lookAt(me.x - Math.sin(yaw) * cp, EYE + Math.sin(pitch), me.y - Math.cos(yaw) * cp);
+}
+
+// ---------- ÇİZİM ----------
+function render3D(now){
+  const inLob = room.status === "lobby";
+  lobbyGroup.visible = inLob; mapGroup.visible = !inLob;
+  const lit = inLob ? -9 : regionOf(me.x, me.y);
+  const key = inLob ? "L" : lit;
+  if (key !== lastFogKey) {
+    lastFogKey = key;
+    const bg = inLob ? 0x050c08 : 0x07060f; scene.background.set(bg); scene.fog.color.set(bg); scene.fog.near = inLob ? 8 : 12; scene.fog.far = inLob ? 36 : 30; amb.intensity = inLob ? 0.4 : 0.6;
+    if (!inLob) applyFog(lit);
+    roomLabels.forEach((s, i) => s.visible = !inLob && lit === i);
+    corridorLabel.visible = !inLob && lit === 8;
+  }
+  doorMeshes.forEach(m => m.visible = !doorsOpen);
+  const solvedRooms = new Set();
+  if (room.roundKind === "code" && room.roundData && room.roundData.active) {
+    room.players.forEach(p => { if (p.solved) solvedRooms.add(p.num - 1); });
+  }
+  for (let i = 0; i < 8; i++) {
+    deskMeshes[i].forEach(m => m.material.emissive.setHex(solvedRooms.has(i) ? 0x0f7f6a : 0x000000));
+  }
+  const seen = new Set();
+  room.players.forEach(p => {
+    seen.add(p.id);
+    let obj = playerObjs.get(p.id);
+    if (!obj) { obj = makePlayer(p); playerObjs.set(p.id, obj); }
+    let x, z;
+    if (p.id === myId) { x = me.x; z = me.y; }
+    else {
+      let r = remote.get(p.id);
+      if (!r) { r = { x: p.x, y: p.y }; remote.set(p.id, r); }
+      r.x += (p.x - r.x) * 0.35; r.y += (p.y - r.y) * 0.35; x = r.x; z = r.y;
+    }
+    if (obj.px !== null) {
+      const dx = x - obj.px, dz = z - obj.pz;
+      if (Math.hypot(dx, dz) > 0.01) obj.face = Math.atan2(-dx, -dz);
+    }
+    obj.px = x; obj.pz = z;
+    obj.group.position.set(x, 0, z);
+    obj.group.rotation.y = obj.face;
+    // Kendi karakterim görünmez (birinci şahıs); diğerleri yalnızca aynı bölgedeyse görünür
+    obj.group.visible = p.id !== myId && (inLob || regionOf(x, z) === lit);
+  });
+  for (const [id, obj] of playerObjs) if (!seen.has(id)) { scene.remove(obj.group); playerObjs.delete(id); }
+  lampLight.position.set(me.x, 2.1, me.y);
+  camFP();
+  startAimed = false;
+  if (inLob && startPanel) {
+    if (room.hostId === myId && !phoneOpen && !typing) {
+      cam3.updateMatrixWorld(); aimRay.setFromCamera({ x: 0, y: 0 }, cam3);
+      const hit = aimRay.intersectObject(startPanel);
+      startAimed = hit.length > 0 && hit[0].distance < 5;
+    }
+    startFrame.visible = startAimed;
+  }
+  $("startHint").style.display = startAimed ? "flex" : "none";
+  ren3.render(scene, cam3);
+}
+
+// ---------- FARE: BAKIŞ ----------
+let dragging = false;
+cv.addEventListener("mousedown", () => { dragging = true; });
+addEventListener("mouseup", () => { dragging = false; });
+cv.addEventListener("click", () => {
+  if (screen !== "game" || typing) return;
+  if (phoneOpen) closePhone();   // telefonun dışına tıklayınca kapanır
+  if (startAimed && room && room.status === "lobby" && room.hostId === myId) {
+    if (room.players.length < MIN_PLAYERS) toast(`Başlatmak için en az ${MIN_PLAYERS} oyuncu gerekli.`);
+    else send({ type: "start" });
+  }
+  if (document.pointerLockElement) return;
+  try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+});
+addEventListener("mousemove", e => {
+  if (screen !== "game") return;
+  if (!phoneOpen && (document.pointerLockElement === cv || dragging)) {
+    yaw -= e.movementX * 0.0038;
+    pitch = clamp(pitch - e.movementY * 0.0028, -1.25, 1.25);
+  }
+});
+
+// =====================================================================
+// DÖNGÜ
+// =====================================================================
+let lastT = performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+  if (screen !== "game" || !room) return;
+  const my = room.players.find(p => p.id === myId);
+  const canMove = !typing && !phoneOpen && !keypadOpen && !$("endOv").classList.contains("show") && (!my || my.alive !== false);
+  if (canMove && (room.status === "lobby" || room.status === "play")) {
+    const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+    const str = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+    if (fwd || str) {
+      const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = -fz, rz = fx;
+      let mx = fx * fwd + rx * str, mz = fz * fwd + rz * str;
+      const l = Math.hypot(mx, mz); mx /= l; mz /= l;
+      const sp = SPEED * dt, dx = mx * sp, dz = mz * sp;
+      if (walkable(me.x + dx, me.y)) me.x += dx;
+      if (walkable(me.x, me.y + dz)) me.y += dz;
+      dirty = true;
+    }
+  }
+  if (dirty && now - lastSend > 50) { send({ type: "pos", x: me.x, y: me.y }); lastSend = now; dirty = false; }
+  // İpucu
+  const t = nearestInteract(me);
+  let txt = "";
+  if (t && room.status !== "lobby") {
+    const mine = my && my.num - 1 === t.room;
+    if (t.type === "phone") txt = mine ? "[E] Ev telefonunu aç" : "";
+  }
+  $("prompt").style.display = txt ? "block" : "none";
+  $("prompt").textContent = txt;
+  render3D(now);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
