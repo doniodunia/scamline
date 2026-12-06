@@ -34,51 +34,119 @@ input:focus{border-color:#3ee0c4}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .prompt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#171432ee;border:1px solid #3ee0c4;padding:7px 14px;border-radius:999px;font-size:14px;display:none}
 .banner{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0a0820ee;border:1px solid #ffc857;border-radius:16px;padding:18px 24px;text-align:center;font-size:17px;display:none;max-width:90vw}
-/* Telefon */
-#phone{position:fixed;right:-380px;top:60px;width:340px;height:520px;background:#0e0c24;border:2px solid #2e2860;border-radius:26px;box-shadow:0 30px 70px #000c;transition:right .35s ease;display:flex;flex-direction:column;overflow:hidden;z-index:10}
+/* Telefon (WhatsApp tarzı) */
+#phone{position:fixed;right:-430px;top:110px;width:380px;height:min(650px,calc(100vh - 130px));background:#0b141b;border:10px solid #15191f;border-radius:36px;box-shadow:0 30px 70px #000d,inset 0 0 0 2px #2b323b;display:flex;flex-direction:column;overflow:hidden;z-index:10;transition:right .4s cubic-bezier(.2,.8,.2,1)}
 #phone.open{right:20px}
-#phone header{padding:14px 16px;background:linear-gradient(90deg,#1b3f3a,#1d2a52);font-weight:800;display:flex;justify-content:space-between;align-items:center}
-#phone .tabs{display:flex;border-bottom:1px solid #2e2860}
-#phone .tabs button{flex:1;padding:10px;background:none;border:0;color:#9a93c9;font-weight:700;cursor:pointer}
-#phone .tabs button.on{color:#3ee0c4;border-bottom:2px solid #3ee0c4}
-#phone .body{flex:1;overflow:auto;padding:10px}
-.contact{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#171432;margin-bottom:8px}
-.contact .info{flex:1;font-size:14px}
-.contact small{color:#9a93c9}
-.chat-box{display:flex;flex-direction:column;gap:6px}
-.bub{max-width:80%;padding:7px 10px;border-radius:12px;font-size:14px;line-height:1.4}
-.bub.me{align-self:flex-end;background:#3ee0c4;color:#06201c}
-.bub.them{align-self:flex-start;background:#221d4d}
-#phone .inp{display:flex;gap:6px;padding:8px;border-top:1px solid #2e2860}
-#phone .inp input{margin:0;font-size:13px;padding:8px}
-.callbar{padding:10px;background:#1b3f3a;font-size:13px;display:none}
-.keypad{display:flex;gap:8px;justify-content:center;margin:12px 0}
-.keypad input{width:54px;text-align:center;font-size:24px;font-weight:800;margin:0}
+.ph-status{flex:none;height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:12px;font-weight:700;color:#cfd8e3;background:#0b141b}
+.ph-head{flex:none;min-height:54px;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#075e54;color:#fff}
+.ph-head b{flex:1;font-size:17px;line-height:1.2}
+.ph-head button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:6px 9px;border-radius:50%}
+.ph-head button:hover{background:#ffffff22}
+.ph-body{flex:1;overflow:auto;background:#0b141b;padding:10px 12px;color:#e9edef;position:relative}
+.ph-callbg{background:radial-gradient(circle at 50% 25%,#1f3b4d,#0b141b 70%)}
+.ph-inp{flex:none;display:flex;gap:6px;padding:8px;background:#1f2c34}
+.ph-inp input{margin:0;flex:1;border-radius:999px;background:#2a3942;border:0;padding:10px 14px;color:#e9edef;font-size:14px}
+.ph-send{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:#00a884;color:#fff;font-size:16px;cursor:pointer}
+.ph-foot{flex:none;height:32px;display:flex;align-items:center;justify-content:center;background:#0b141b}
+.ph-foot button{background:none;border:0;color:#8696a0;font-size:12px;cursor:pointer}
+.ph-home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px 10px}
+.ph-app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#e9edef;background:none;border:0;cursor:pointer}
+.ph-ico{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 6px 16px #0008}
+.ph-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #1f2c34;cursor:pointer}
+.ph-row:hover{background:#ffffff08}
+.ph-av{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#06201c;font-size:18px}
+.ph-av.sm{width:34px;height:34px;font-size:15px}
+.ph-row .t{flex:1;min-width:0}
+.ph-row .t b{display:block;font-size:15px}
+.ph-row .t small{display:block;color:#8696a0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-badge{background:#00a884;color:#06201c;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px}
+.bub{max-width:78%;padding:7px 11px;border-radius:10px;font-size:14px;line-height:1.4;margin-bottom:6px;word-wrap:break-word}
+.bub.me{margin-left:auto;background:#005c4b;border-top-right-radius:2px}
+.bub.them{margin-right:auto;background:#1f2c34;border-top-left-radius:2px}
+.ph-call-c{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:24px;text-align:center}
+.ph-call-c h3{margin:6px 0 0;font-size:22px}
+.ph-st{color:#9fb3bd;margin:0;font-size:14px}
+.ph-bigav{width:96px;height:96px;border-radius:50%;background:#2a3942;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:pulse 1.6s infinite}
+.ph-btns{display:flex;gap:44px;margin-top:30px}
+.ph-call-c small{display:block;color:#9fb3bd;font-size:12px;margin-top:6px}
+.ph-btn1{margin-top:40px}
+.ph-circle{width:70px;height:70px;border-radius:50%;border:0;font-size:28px;color:#fff;cursor:pointer;box-shadow:0 8px 18px #000a;transition:transform .15s}
+.ph-circle:hover{transform:scale(1.07)}
+.ph-circle.ok{background:#25d366}
+.ph-circle.no{background:#ea3d3d}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36677}100%{box-shadow:0 0 0 24px #25d36600}}
+.ph-opt{display:block;width:100%;padding:11px 12px;margin-bottom:6px;background:#1f2c34;color:#e9edef;border:0;border-radius:10px;text-align:left;font-size:14px;cursor:pointer}
+.ph-opt:disabled{opacity:.4;cursor:not-allowed}
+.ph-opt:not(:disabled):hover{background:#2a3942}
+.task-card{background:#1f2c34;border-radius:12px;padding:12px;margin-bottom:10px;border-left:4px solid #ff8a5b}
+.task-card b{color:#ffc857}
+.task-card p{margin:6px 0 0;font-size:14px;line-height:1.4;color:#e9edef}
+
 .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#06050fcc;z-index:20}
 .overlay.show{display:flex}
 .modal{background:linear-gradient(180deg,#1d1941,#141130);border:1px solid #2e2860;border-radius:18px;padding:22px;width:min(420px,92vw)}
 .modal h2{margin:0 0 6px}
-.lobby-panel{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);text-align:center;min-width:280px}
-#lobbyList{display:none}
-.lobby-top{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0a0820dd;border:1px solid #2e2860;border-radius:14px;padding:10px 22px;text-align:center;display:none;z-index:5}
-.lobby-top b{font-size:28px;letter-spacing:6px;color:#ffc857}
-.lobby-panel .p{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px}
+.keypad{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.keypad input{width:54px;text-align:center;font-size:24px;font-weight:800;margin:0}
 .toast{position:fixed;top:22%;left:50%;transform:translateX(-50%);background:#221d4dee;border:1px solid #3ee0c4;padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;z-index:30;font-size:14px}
 .toast.show{opacity:1}
 .ctrl-hint{position:fixed;left:12px;bottom:10px;font-size:12px;color:#c9c3ef;background:#0a0820aa;padding:6px 10px;border-radius:10px;pointer-events:none;line-height:1.5}
 .hidden{display:none!important}
-#phone{top:40px;height:560px;width:350px}
-.lobby-panel{left:16px;top:12px;bottom:auto;transform:none;text-align:left;min-width:0;pointer-events:none}
-.lobby-panel>b,#btnStart{display:none!important}
-#lobbyList{display:block;font-size:22px;font-weight:800;text-shadow:0 2px 6px #000;color:#fff}
-.lobby-panel .p{font-size:22px;padding:9px 0}
-.lobby-top{top:auto;bottom:72px;left:16px;transform:none;background:none;border:0;padding:0;text-align:left;text-shadow:0 2px 6px #000}
-.lobby-top b{font-size:24px;letter-spacing:4px}
+
+/* Lobi: ekranın üst ortasında kod kartı */
+#lobbyTop{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:none;min-width:380px;max-width:92vw;text-align:center;padding:14px 24px 14px;border-radius:20px;background:linear-gradient(180deg,#0f1f2ceb,#0a1420eb);border:1px solid #3ee0c466;box-shadow:0 16px 44px #000c,0 0 36px #3ee0c422}
+#lobbyTop .lt-k{font-size:11px;letter-spacing:3px;color:#8fd9c9;font-weight:700}
+#lobbyCodeTxt{display:block;font-size:46px;font-weight:900;letter-spacing:10px;color:#ffc857;text-shadow:0 0 18px #ffc85799;margin:4px 0 6px;cursor:pointer;font-family:ui-monospace,Consolas,monospace}
+#lobbyPlayers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}
+.lp-chip{display:inline-flex;align-items:center;gap:6px;background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:4px 11px;font-size:13px;color:#fff}
+#lobbyHint{margin:6px 0 0;font-size:13px;color:#c9d6e0}
+
 #startHint{position:fixed;left:50%;top:57%;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:6}
 #startHint .sh-t{font-weight:900;font-size:24px;color:#fff;text-shadow:0 2px 10px #000}
 #startHint .lc{filter:drop-shadow(0 0 7px #ffc857);animation:lcp .8s infinite alternate}
 @keyframes lcp{from{opacity:.5}to{opacity:1}}
 #cross{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff8;pointer-events:none;z-index:4}
+
+/* Tüplü monitör (tur görevi) — tıkla: büyüt */
+.crt{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);width:400px;height:190px;background:radial-gradient(ellipse at center,#0f4a38 0%,#06170f 78%);border:14px solid #2b2b30;border-radius:28px;box-shadow:inset 0 0 40px #000,0 12px 30px #000c;overflow:hidden;cursor:pointer;z-index:4;color:#8dffbd;font-family:"Courier New",ui-monospace,monospace;text-shadow:0 0 6px #3dff9a99;transition:all .6s cubic-bezier(.2,.8,.2,1);animation:flick 4s infinite}
+.crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none;z-index:2}
+.crt::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#000b 100%);pointer-events:none;z-index:2}
+@keyframes flick{0%,100%{filter:brightness(1)}48%{filter:brightness(1)}50%{filter:brightness(.93)}52%{filter:brightness(1.03)}}
+.crt.zoom{width:min(780px,92vw);height:min(380px,58vh);bottom:50%;transform:translate(-50%,50%);border-width:18px}
+.crt-in{position:relative;z-index:1;height:100%;padding:12px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4;overflow:hidden}
+.crt-h{display:flex;justify-content:space-between;gap:10px;font-weight:700;letter-spacing:1px;font-size:15px}
+.crt-d{font-size:15px}
+.crt-m{color:#ffe38a;font-size:14px}
+.crt-f{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;opacity:.8}
+.crt.zoom .crt-h{font-size:24px}
+.crt.zoom .crt-d{font-size:27px;line-height:1.35}
+.crt.zoom .crt-m{font-size:21px}
+.crt.zoom .crt-f{font-size:15px}
+.crt.zoom .crt-zoom{display:none}
+
+/* Tur sonucu (köşe) */
+.round-pop{position:fixed;left:16px;bottom:80px;width:280px;padding:14px 16px;background:linear-gradient(180deg,#1d1941f5,#141130f5);border:1px solid #ffc857;border-radius:16px;z-index:7;transform:translateX(-135%);transition:transform .6s cubic-bezier(.2,.9,.3,1.25);box-shadow:0 14px 34px #000c}
+.round-pop.show{transform:none}
+.rp-t{font-size:12px;color:#c9c3ef;letter-spacing:1px}
+.rp-x{font-size:14px;margin:4px 0 6px;color:#f1eeff;line-height:1.35}
+.rp-delta{display:inline-block;font-size:44px;font-weight:900;color:#fff}
+.rp-delta.pos{color:#3ee0c4;text-shadow:0 0 18px #3ee0c4aa;animation:pop .7s ease-out}
+.rp-delta.neg{color:#ff5d8f;animation:pop .7s ease-out}
+.rp-total{float:right;margin-top:16px;color:#ffc857;font-weight:800;font-size:15px}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.22);opacity:1}100%{transform:scale(1)}}
+
+/* Rus ruleti */
+.rl-box{background:linear-gradient(180deg,#2a0d12,#120608);border:2px solid #ff3b5c;border-radius:22px;padding:24px 24px 20px;width:min(460px,92vw);text-align:center;box-shadow:0 0 60px #ff3b5c55}
+.rl-top{font-weight:900;letter-spacing:4px;color:#ff8fa3;font-size:14px}
+.rl-gun{font-size:76px;margin:6px 0;display:inline-block}
+.rl-gun.fire{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-10px) rotate(-6deg)}40%{transform:translateX(9px) rotate(5deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.rl-chance{font-size:30px;font-weight:900;color:#ffc857}
+.rl-ch{font-size:20px;letter-spacing:6px;color:#ffb3c1;margin:6px 0}
+.rl-hit{min-height:34px;font-size:22px;font-weight:900;color:#ff3b5c;animation:pop .6s}
+.rl-targets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.rl-btn{background:linear-gradient(90deg,#ff5d8f,#ff3b6b);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.rl-btn:hover{filter:brightness(1.1)}
 </style>
 </head>
 <body>
@@ -111,33 +179,60 @@ input:focus{border-color:#3ee0c4}
     <div class="pill score-list" id="scores" style="min-width:200px"></div>
   </div>
 
-  <div id="lobbyTop" class="lobby-top"><div class="small">ODA KODU</div><b id="lobbyCodeTxt">------</b></div>
+  <div id="lobbyTop" class="lobby-top">
+    <div class="lt-k">LOBİ KODU · kopyalamak için tıkla</div>
+    <b id="lobbyCodeTxt">------</b>
+    <div id="lobbyPlayers"></div>
+    <p id="lobbyHint"></p>
+  </div>
   <div id="cross"></div>
   <div id="startHint"><div class="sh-t">Başlat</div>
     <svg viewBox="0 0 60 90" width="62" height="93"><path d="M30 4C14 4 6 14 6 30V60C6 78 16 86 30 86C44 86 54 78 54 60V30C54 14 46 4 30 4Z" fill="#14121f" stroke="#fff" stroke-width="3"/><path class="lc" d="M28 5C14 6 7 15 7 30V40H28Z" fill="#ffc857"/><path d="M30 4V40M6 40H54" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="27" y="14" width="6" height="14" rx="3" fill="#fff"/></svg></div>
   <div id="prompt" class="prompt"></div>
   <div id="banner" class="banner"></div>
-  <div class="ctrl-hint">WASD: hareket · Fare: bakış (tıkla, imleç kilitlenir) · E: ev telefonu (boş yere tıklayınca kapanır) · Esc: imleci bırak</div>
+  <div class="ctrl-hint">WASD: hareket · Fare: bakış (tıkla, imleç kilitlenir) · Ev telefonuna nişan al + sol tık: aç · Esc: imleci bırak</div>
 
-  <div id="lobbyPanel" class="lobby-panel hidden">
-    <b>Lobi</b>
-    <div id="lobbyList" style="margin-top:6px"></div>
-    <p id="lobbyHint" class="muted" style="font-size:12px;margin:8px 0"></p>
-    <button id="btnStart" class="btn big">Odayı Başlat</button>
-  </div>
-
-  <!-- Telefon -->
-  <div id="phone">
-    <header><span>📱 Hat</span><span id="btnPhoneClose" style="cursor:pointer">✕</span></header>
-    <div class="callbar" id="callBar"></div>
-    <div class="tabs">
-      <button id="tabContacts" class="on">Rehber</button>
-      <button id="tabChat">Mesajlar</button>
-      <button id="tabTask">Görev</button>
+  <!-- Tüplü monitör: tur görevi (tıkla: büyüt) -->
+  <div id="crt" class="crt hidden">
+    <div class="crt-in">
+      <div class="crt-h"><span id="crtTag"></span><span id="crtName"></span></div>
+      <div id="crtDesc" class="crt-d"></div>
+      <div id="crtMine" class="crt-m"></div>
+      <div class="crt-f"><span id="crtTime"></span><span class="crt-zoom">▢ büyütmek için tıkla</span></div>
     </div>
-    <div class="body" id="phoneBody"></div>
-    <div class="inp hidden" id="phoneInp"><input id="phoneText" maxlength="120" placeholder="Mesaj yaz..."><button class="btn" id="btnSendDm">Gönder</button></div>
   </div>
+
+  <!-- Tur sonucu (köşe) -->
+  <div id="roundPop" class="round-pop">
+    <div id="rpTitle" class="rp-t"></div>
+    <div id="rpText" class="rp-x"></div>
+    <span id="rpDelta" class="rp-delta">+0</span>
+    <span id="rpTotal" class="rp-total"></span>
+  </div>
+
+  <!-- Rus ruleti -->
+  <div id="rouletteOv" class="overlay">
+    <div class="rl-box">
+      <div class="rl-top">🔫 RUS RULETİ</div>
+      <div id="rlGun" class="rl-gun">🔫</div>
+      <div id="rlChance" class="rl-chance"></div>
+      <div id="rlChambers" class="rl-ch"></div>
+      <div id="rlHit" class="rl-hit"></div>
+      <div id="rlTurn" class="muted"></div>
+      <div id="rlTargets" class="rl-targets"></div>
+    </div>
+  </div>
+
+  <!-- Ev telefonu (WhatsApp tarzı) -->
+  <div id="phone">
+    <div class="ph-status"><span>Ev Hattı</span><span>▮▮▮</span></div>
+    <div class="ph-head" id="phHead"></div>
+    <div class="ph-body" id="phoneBody"></div>
+    <div class="ph-inp hidden" id="phoneInp"><input id="phoneText" maxlength="120" placeholder="Mesaj yaz..."><button class="ph-send" id="btnSendDm">➤</button></div>
+    <div class="ph-foot"><button id="btnPhoneClose">✕ Telefonu kapat</button></div>
+  </div>
+
+  <button id="btnStart" class="hidden"></button>
 
   <!-- Şifre tuş takımı -->
   <div id="keypad" class="overlay">
@@ -269,7 +364,7 @@ let pendingTimer = null;
 const me = { x: 3, y: 3 };
 const keys = {};
 let lastSend = 0, dirty = false, typing = false;
-let phoneOpen = false, phoneTab = "contacts", phoneWith = null;
+let phoneOpen = false, phoneTab = "home", phoneWith = null;
 let myCallWith = null;
 let myHold = null, wireSel = [];
 let dmLog = {};              // partnerId -> [{me:true/false,text}]
@@ -447,7 +542,7 @@ function toHome(msg){
   room = null; isHost = false; myId = null; myTask = null;
   clearTimeout(pendingTimer);
   remote.clear(); dmLog = {};
-  closePhone(); closeKeypad(); endMediaCall();
+  closePhone(); closeKeypad(); endMediaCall(); resetCalls();
   ["endOv"].forEach(id => $(id).classList.remove("show"));
   if (document.pointerLockElement) document.exitPointerLock();
   destroyPeer();
@@ -469,35 +564,92 @@ $("codeTxt").onclick = copyCode;
 // =====================================================================
 // MESAJ İŞLEME (istemci görünümü)
 // =====================================================================
+// =====================================================================
+// SES EFEKTLERİ (WebAudio — dosya gerektirmez)
+// =====================================================================
+let actx = null, ringLoop = null;
+function audioCtx(){
+  if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C(); }
+  if (actx.state === "suspended") actx.resume().catch(() => {});
+  return actx;
+}
+function tone(f, at, dur, vol = 0.12, type = "sine"){
+  const c = audioCtx(); if (!c) return;
+  const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function stopRing(){ if (ringLoop) { clearInterval(ringLoop); ringLoop = null; } }
+// "in": gelen çağrı zili (çift zil) · "out": çalıyor tonu
+function startRing(kind){
+  stopRing();
+  const play = kind === "in"
+    ? () => { tone(480, 0, .45, .12); tone(620, 0, .45, .12); tone(480, .6, .45, .12); tone(620, .6, .45, .12); }
+    : () => tone(425, 0, 1.0, .07);
+  play(); ringLoop = setInterval(play, kind === "in" ? 2600 : 3500);
+}
+function msgSound(){ tone(880, 0, .12, .12, "triangle"); tone(1175, .12, .18, .12, "triangle"); }
+
+// =====================================================================
+// OYUN DURUMU (istemci)
+// =====================================================================
+const KIND_INFO = {
+  odd: { name: "Farklı Olan", desc: "Herkesin bir kelimesi var. Farklı kelimeyi taşıyanı telefonla bul ve oyla." },
+  code: { name: "Kasa Şifresi", desc: "Kasa şifresinin 4 hanesi dağıldı. İpuçlarını topla ve kasaya gir." },
+  wire: { name: "Kablo Kesme", desc: "Sana verilen renkleri, sana telefonla söylenen sırayla kes." },
+  target: { name: "Eşleştirme", desc: "Aranan özelliğe sahip kişiyi telefonla bul ve kartını eşleştir." },
+  roulette: { name: "Rus Ruleti", desc: "Silah sırayla el değiştirir. Tetiği çekilen ve vurulan kişi -1 puan kaybeder." },
+  door: { name: "Kapılar Açıldı", desc: "Kilitler çözüldü. Herkes ortadaki koridora ışınlandı." },
+};
+let scoreAtRoundStart = 0, lastShot = null, shotT = null, rlKey = "", popT = null, phoneAimed = false;
+let callUI = null, callPeer = null, incoming = null, callBusyName = "", callSince = 0, callClockT = null, lastPhoneSig = "";
+let unreadOf = {};
+const myScore = () => { const p = room && room.players.find(x => x.id === myId); return p ? p.score : 0; };
+
 function onMsg(m){
   switch (m.type) {
     case "joined": clearTimeout(pendingTimer); show("screenGame"); break;
     case "state": {
       if (!isHost) { if (room && room.code !== m.room.code && room.code) return; room = m.room; }
-      else room = room; // host zaten sahip
       onState();
       break;
     }
-    case "started": banner("Oyun başladı! Odana git ve telefonunu aç (E).", 3000); break;
+    case "started": banner("Oyun başladı! Ev telefonuna nişan al ve sol tıkla.", 3200); break;
     case "task":
       if (m.kind === "wire-hold") myHold = m; else myTask = m;
       if (m.kind === "odd") toast(`Kelimen: ${m.word}. Diğerlerinin kelimesini telefonla öğren.`, 4000);
       else if (m.kind === "code") toast(`Şifrenin ${m.pos}. hanesi: ${m.digit}`, 4500);
-      else toast("Görevin hazır. 📱 Görev sekmesine bak.", 3500);
+      else if (m.kind === "wire" || m.kind === "target") toast("Görevin hazır. 📋 Görevler uygulamasına bak.", 3500);
       break;
-    case "roundStart": banner(`<b>Tur ${m.round}/${ROUNDS}</b><br>${m.kind === "odd" ? "Farklı kelimeyi bul!" : "Kasa şifresini birleştir!"}`, 2600); break;
-    case "roundEnd": myTask = null; myHold = null; wireSel = []; banner(esc(m.text), 4000); break;
+    case "roundStart": {
+      scoreAtRoundStart = myScore();
+      const info = KIND_INFO[m.kind] || { name: "" };
+      banner(`<b>Tur ${m.round}/${ROUNDS}</b><br>${esc(info.name)}`, 2600);
+      break;
+    }
+    case "roundEnd":
+      myTask = null; myHold = null; wireSel = [];
+      setTimeout(() => showRoundPop(m.text), 250);
+      break;
+    case "shot": showShot(m); break;
     case "end": showEnd(); break;
     case "dm": addDm(m); break;
-    case "ringing": showRinging(m); break;
+    case "ringing": showIncoming(m); break;
+    case "ringEnd": if (callUI === "in") endCallUi(); break;
+    case "busy": showCallResult("busy", m.name); break;
+    case "declined": showCallResult("declined", m.name); break;
     case "callstart":
-      myCallWith = { id: m.partnerId, name: m.with, num: m.withNum };
+      stopRing(); incoming = null;
+      callUI = "live"; callPeer = { id: m.partnerId, name: m.with, num: m.withNum };
+      callSince = Date.now(); startClock();
       if (m.role === "callee") startMediaCall(m.partnerId);
-      showCallBar();
+      if (phoneOpen) renderPhone(true);
       toast(`Görüşme başladı: ${m.with}`, 2000);
       break;
-    case "callend":
-      myCallWith = null; hideCallBar(); endMediaCall(); toast(m.why || "Görüşme bitti", 2000); break;
+    case "callend": endCallUi(); toast(m.why || "Görüşme bitti", 2000); break;
     case "info": toast(m.msg, 2200); break;
     case "submitRes":
       $("keyMsg").textContent = m.msg;
@@ -507,105 +659,315 @@ function onMsg(m){
     case "close": toHome("Kurucu odayı kapattı."); break;
   }
 }
+
 function onState(){
   if (!room) return;
+  doorsOpen = !!room.doorsOpen;
   $("codeTxt").textContent = room.code;
-  // Kendi konumunu sunucu düzeltmesine göre al (ışınlanma vb.)
   const me_ = room.players.find(p => p.id === myId);
   if (me_ && Math.hypot(me_.x - me.x, me_.y - me.y) > 1.2) { me.x = me_.x; me.y = me_.y; }
-  if (room.status === "lobby") { $("lobbyPanel").classList.remove("hidden"); $("lobbyTop").style.display = "block"; $("lobbyCodeTxt").textContent = room.code; }
-  else { $("lobbyPanel").classList.add("hidden"); $("lobbyTop").style.display = "none"; }
-  renderLobby();
+  $("lobbyTop").style.display = room.status === "lobby" ? "block" : "none";
+  if (room.status === "lobby") renderLobby();
   renderHud();
-  if (phoneOpen) renderPhone();
+  renderCrt();
+  renderRoulette(false);
+  if (phoneOpen) renderPhone(false);
   if (room.status === "end" && !$("endOv").classList.contains("show")) showEnd();
 }
 function renderLobby(){
-  if (room.status !== "lobby") return;
   const amHost = room.hostId === myId;
-  $("lobbyList").innerHTML = room.players.map(p =>
-    `<div class="p"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}${p.id === room.hostId ? " 👑" : ""}${p.id === myId ? " <span class='muted' style='margin:0;font-size:12px'>(sen)</span>" : ""}</div>`).join("");
-  $("lobbyHint").textContent = amHost
-    ? (room.players.length < MIN_PLAYERS ? `Başlatmak için en az ${MIN_PLAYERS} oyuncu gerekli.` : "Hazırsın. Başlatabilirsin.")
-    : "Kurucunun başlatması bekleniyor...";
-  $("btnStart").hidden = !amHost;
-  $("btnStart").disabled = room.players.length < MIN_PLAYERS;
+  $("lobbyCodeTxt").textContent = room.code;
+  $("lobbyPlayers").innerHTML = room.players.map(p =>
+    `<span class="lp-chip"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}${p.id === room.hostId ? " 👑" : ""}${p.id === myId ? " (sen)" : ""}</span>`).join("");
+  $("lobbyHint").textContent = room.players.length < MIN_PLAYERS
+    ? `Başlamak için en az ${MIN_PLAYERS} oyuncu gerekli (${room.players.length}/${MIN_PLAYERS}). Kodu arkadaşlarınla paylaş.`
+    : amHost ? "Hazır! Duvardaki kırmızı BAŞLAT düğmesine bakıp sol tıkla." : "Kurucunun oyunu başlatması bekleniyor...";
 }
 function renderHud(){
   const st = room.status;
   $("stateTxt").textContent = st === "lobby" ? "· LOBİ" : st === "end" ? "· BİTTİ" : room.intermission > 0 ? "· ARA" : "· TUR";
-  if (st === "play") {
-    $("roundTxt").textContent = `Tur ${room.round}/${ROUNDS} · ${room.roundKind === "odd" ? "Farklı Olan" : "Kasa Şifresi"} · ${room.intermission > 0 ? `Sonraki tur ${room.intermission}s` : `Kalan ${room.timeLeft}s`}`;
-  } else $("roundTxt").textContent = "";
-  let task = "";
-  if (myTask && st === "play" && room.intermission === 0) {
-    if (myTask.kind === "odd") task = room.roundData && room.roundData.active ? "Görev: telefonla farklı kelimeyi bul, Görev sekmesinden oyla" : "";
-    else task = room.roundData && room.roundData.active ? "Görev: 📱 telefonu aç, Görev sekmesine bak" : "";
-  }
-  $("taskTxt").textContent = task;
+  $("roundTxt").textContent = st === "play" ? `Tur ${room.round}/${ROUNDS} · ${room.intermission > 0 ? `Sonraki ${room.intermission}s` : `Kalan ${room.timeLeft}s`}` : "";
+  $("taskTxt").textContent = "";
   $("scores").innerHTML = room.players.slice().sort((a, b) => b.score - a.score).map(p =>
     `<div><span><span class="dot" style="background:${p.color}"></span>${esc(p.name)} <span class="muted" style="margin:0">#${p.num}</span></span><b>${p.score}</b></div>`).join("");
 }
+function renderCrt(){
+  const el = $("crt");
+  if (!room || room.status !== "play") { el.classList.add("hidden"); return; }
+  el.classList.remove("hidden");
+  const inter = room.intermission > 0;
+  const info = KIND_INFO[room.roundKind] || { name: "", desc: "" };
+  const active = !inter && room.roundData && room.roundData.active;
+  let mine = "";
+  if (active && myTask) {
+    if (myTask.kind === "odd") mine = `Senin kelimen: ${myTask.word}`;
+    else if (myTask.kind === "code") mine = `Şifrenin ${myTask.pos}. hanesi: ${myTask.digit}`;
+    else if (myTask.kind === "wire" && myTask.colors) mine = `Renklerin: ${myTask.colors.join(" · ")}`;
+    else if (myTask.kind === "target" && myTask.own) mine = `Kartın: ${myTask.own.join(", ")}`;
+  }
+  if (active && room.roundKind === "roulette" && room.rl) mine = room.rl.h === myId ? "Sıra sende! Tetiği çek." : "Tetik çekilmesini izle.";
+  $("crtTag").textContent = `TUR ${room.round}/${ROUNDS}`;
+  $("crtName").textContent = inter ? "ARA" : info.name;
+  $("crtDesc").textContent = inter ? "Sonuçlar köşede. Sonraki tur birazdan başlıyor." : info.desc;
+  $("crtMine").textContent = mine;
+  $("crtTime").textContent = inter ? `${room.intermission} sn` : `Kalan ${room.timeLeft} sn`;
+}
+function showRoundPop(text){
+  if (!room) return;
+  const total = myScore(), delta = total - scoreAtRoundStart;
+  $("rpTitle").textContent = `Tur ${room.round}/${ROUNDS} bitti`;
+  $("rpText").textContent = text;
+  const d = $("rpDelta");
+  d.textContent = `${delta > 0 ? "+" : ""}${delta}`;
+  d.className = "rp-delta " + (delta > 0 ? "pos" : delta < 0 ? "neg" : "");
+  countUp($("rpTotal"), total - delta, total, 900);
+  const el = $("roundPop");
+  el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  if (delta > 0) { tone(660, 0, .15, .12); tone(990, .12, .25, .12); }
+  clearTimeout(popT); popT = setTimeout(() => el.classList.remove("show"), 6500);
+}
+function countUp(el, from, to, ms){
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / ms);
+    el.textContent = `Toplam: ${Math.round(from + (to - from) * k)}`;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ---------- Rus ruleti ----------
+function showShot(m){
+  lastShot = m;
+  if (m.hit) { tone(120, 0, .5, .35, "sawtooth"); tone(60, .05, .6, .3, "square"); }
+  else tone(1400, 0, .04, .18, "square");
+  renderRoulette(true);
+  clearTimeout(shotT);
+  shotT = setTimeout(() => { lastShot = null; renderRoulette(false); }, 2200);
+}
+function renderRoulette(fire){
+  const ov = $("rouletteOv");
+  const rl = room && room.rl;
+  const show = !!(room && room.status === "play" && room.roundKind === "roulette" && (rl || lastShot));
+  ov.classList.toggle("show", show);
+  if (!show) return;
+  $("rlHit").textContent = lastShot ? (lastShot.hit ? `💥 ${lastShot.target} vuruldu! -1 puan` : `klik... ${lastShot.shooter} boşa çekti`) : "";
+  if (fire) { const g = $("rlGun"); g.classList.remove("fire"); void g.offsetWidth; g.classList.add("fire"); }
+  if (!rl) {
+    $("rlChance").textContent = ""; $("rlChambers").textContent = ""; $("rlTurn").textContent = "Tur bitti";
+    $("rlTargets").innerHTML = ""; rlKey = ""; return;
+  }
+  const amHolder = rl.h === myId;
+  const holder = room.players.find(p => p.id === rl.h);
+  $("rlChance").textContent = `Ateşlenme ihtimali: %${Math.floor(100 / (6 - rl.p))}`;
+  $("rlChambers").textContent = Array.from({ length: 6 }, (_, i) => i < rl.p ? "○" : "●").join(" ");
+  $("rlTurn").textContent = amHolder ? `Sıra sende! Birini seç ve tetiği çek (${rl.t} sn)` : `Silah: ${holder ? holder.name : "?"} (${rl.t} sn)`;
+  const key = [rl.h, rl.p, amHolder, !!lastShot].join("|");
+  if (key !== rlKey) {
+    rlKey = key;
+    $("rlTargets").innerHTML = amHolder && !lastShot
+      ? room.players.filter(p => p.id !== myId).map(p => `<button class="rl-btn" data-shoot="${p.id}">${esc(p.name)}</button>`).join("")
+      : "";
+  }
+  if (amHolder && document.pointerLockElement) document.exitPointerLock();
+}
+
+// Kapı/ kare oda etiketi (oda numarası)
+function squareSprite(n){
+  const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "#06201ccc"; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = "#3ee0c4"; g.lineWidth = 12; g.strokeRect(10, 10, 236, 236);
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = "#9af5e3"; g.font = "bold 46px system-ui, sans-serif"; g.fillText("ODA", 128, 82);
+  g.fillStyle = "#ffffff"; g.font = "bold 120px system-ui, sans-serif"; g.fillText(String(n), 128, 178);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+  sp.scale.set(2.2, 2.2, 1);
+  return sp;
+}
 
 // =====================================================================
-// TELEFON
+// TELEFON (WhatsApp tarzı)
 // =====================================================================
 function openPhone(){
   phoneOpen = true; $("phone").classList.add("open");
-  try { document.exitPointerLock(); } catch (e) {}   // fare serbest kalır, telefonla etkileşime girilir
-  renderPhone();
+  try { document.exitPointerLock(); } catch (e) {}   // telefonla etkileşim için imleç serbest
+  audioCtx();
+  if (!callUI) phoneTab = "home";
+  renderPhone(true);
 }
-function closePhone(){ phoneOpen = false; $("phone").classList.remove("open"); $("phoneInp").classList.add("hidden"); }
-$("btnPhoneClose").onclick = closePhone;
-$("tabContacts").onclick = () => setTab("contacts");
-$("tabChat").onclick = () => setTab("chat");
-$("tabTask").onclick = () => setTab("task");
-function setTab(t){
-  phoneTab = t;
-  ["Contacts","Chat","Task"].forEach(n => $("tab" + n).classList.toggle("on", n.toLowerCase() === t));
-  renderPhone();
-}
-function renderPhone(){
+function closePhone(){ phoneOpen = false; $("phone").classList.remove("open"); }
+
+function renderPhone(force){
   if (!room) return;
-  const body = $("phoneBody");
-  $("phoneInp").classList.toggle("hidden", !(phoneTab === "chat" && phoneWith));
-  if (phoneTab === "contacts") {
-    const others = room.players.filter(p => p.id !== myId);
-    body.innerHTML = others.map(p => `
-      <div class="contact">
-        <span class="dot" style="background:${p.color}"></span>
-        <div class="info"><b>${esc(p.name)}</b><br><small>Oda ${p.num}</small></div>
-        <button class="btn" data-msg="${p.id}" style="padding:6px 8px">💬</button>
-        <button class="btn gold" data-ring="${p.id}" style="padding:6px 8px">📞</button>
-      </div>`).join("") || `<p class="muted">Kimse yok.</p>`;
-    body.querySelectorAll("[data-msg]").forEach(b => b.onclick = () => { phoneWith = b.dataset.msg; setTab("chat"); });
-    body.querySelectorAll("[data-ring]").forEach(b => b.onclick = () => send({ type: "ring", to: b.dataset.ring }));
+  const head = $("phHead"), body = $("phoneBody");
+  const sig = JSON.stringify([phoneTab, phoneWith, callUI, callPeer && callPeer.id, callBusyName, unreadOf,
+    Object.keys(dmLog).map(k => k + ":" + dmLog[k].length), room.round, room.roundKind, room.status, room.intermission > 0,
+    !!(room.roundData && room.roundData.active), myTask && myTask.kind, wireSel.join(","),
+    room.players.map(p => p.name + p.score + (p.solved ? 1 : 0) + (p.voted ? 1 : 0)).join("|"),
+    room.rl ? room.rl.h : null, myHold ? myHold.forNum : null]);
+  if (!force && sig === lastPhoneSig) return;
+  lastPhoneSig = sig;
+  $("phoneInp").classList.toggle("hidden", !(phoneTab === "chat" && phoneWith && !callUI));
+  if (callUI) {
+    head.innerHTML = `<b>${callUI === "live" ? "Görüşme" : "Arama"}</b>`;
+    body.className = "ph-body ph-callbg";
+    body.innerHTML = callHTML();
+    return;
+  }
+  body.className = "ph-body";
+  const others = room.players.filter(p => p.id !== myId);
+  if (phoneTab === "home") {
+    head.innerHTML = `<b>Ev Telefonu</b>`;
+    body.innerHTML = `<div class="ph-home">
+        <button class="ph-app" data-act="go-wa"><span class="ph-ico" style="background:#25d366">💬</span>WhatsApp</button>
+        <button class="ph-app" data-act="go-tasks"><span class="ph-ico" style="background:#ff8a5b">📋</span>Görevler</button>
+      </div>
+      <p class="muted" style="text-align:center;font-size:12px">Odada ${others.length} kişi var. WhatsApp'tan yazışabilir ve arayabilirsin.</p>`;
+  } else if (phoneTab === "wa") {
+    head.innerHTML = `<button data-act="home">←</button><b>WhatsApp</b>`;
+    body.innerHTML = others.map(p => {
+      const log = dmLog[p.id] || [];
+      const last = log.length ? log[log.length - 1].text : "Mesajlaşmaya başla";
+      const unread = unreadOf[p.id] || 0;
+      return `<div class="ph-row" data-act="chat" data-id="${p.id}">
+        <div class="ph-av" style="background:${p.color}">${esc(p.name.charAt(0).toUpperCase())}</div>
+        <div class="t"><b>${esc(p.name)}</b><small>Oda ${p.num} · ${esc(last)}</small></div>
+        ${unread ? `<span class="ph-badge">${unread}</span>` : ""}</div>`;
+    }).join("") || `<p class="muted">Odada başka kimse yok.</p>`;
   } else if (phoneTab === "chat") {
-    if (!phoneWith) { body.innerHTML = `<p class="muted">Rehberden bir kişi seç.</p>`; return; }
     const p = room.players.find(x => x.id === phoneWith);
-    const log = dmLog[phoneWith] || [];
-    body.innerHTML = `<b>${p ? esc(p.name) : "?"}</b> <span class="muted" style="margin:0">Oda ${p ? p.num : "?"}</span>
-      <div class="chat-box" style="margin-top:8px">${log.map(l => `<div class="bub ${l.me ? "me" : "them"}">${esc(l.text)}</div>`).join("")}</div>`;
+    if (!p) { phoneTab = "wa"; return renderPhone(true); }
+    head.innerHTML = `<button data-act="wa">←</button>
+      <div class="ph-av sm" style="background:${p.color}">${esc(p.name.charAt(0).toUpperCase())}</div>
+      <b>${esc(p.name)}<br><small style="font-weight:400;font-size:12px;opacity:.8">Oda ${p.num}</small></b>
+      <button data-act="call" data-id="${p.id}" title="Ara">📞</button>`;
+    const log = dmLog[p.id] || [];
+    body.innerHTML = log.map(l => `<div class="bub ${l.me ? "me" : "them"}">${esc(l.text)}</div>`).join("")
+      || `<p class="muted" style="text-align:center">Henüz mesaj yok.</p>`;
     body.scrollTop = body.scrollHeight;
-  } else { // görev
-    if (!room.roundData || !room.roundData.active || room.status !== "play") {
-      body.innerHTML = `<p class="muted">Şu an aktif bir görev yok.</p>`; return;
+  } else if (phoneTab === "tasks") {
+    head.innerHTML = `<button data-act="home">←</button><b>Görevler</b>`;
+    const info = room.status === "play" && KIND_INFO[room.roundKind];
+    if (!info) { body.innerHTML = `<p class="muted">Oyun henüz başlamadı.</p>`; return; }
+    body.innerHTML = `<div class="task-card"><b>${room.round}. tur · ${esc(info.name)}</b><p>${esc(info.desc)}</p></div>`;
+    const active = room.intermission === 0 && room.roundData && room.roundData.active;
+    if (!active) { body.insertAdjacentHTML("beforeend", `<p class="muted">Şu an aktif bir görev yok. Sonraki tur bekleniyor.</p>`); return; }
+    if (room.roundKind === "wire" || room.roundKind === "target") {
+      const sub = document.createElement("div"); body.appendChild(sub); renderTaskAlt(sub); return;
     }
-    if (room.roundKind === "wire" || room.roundKind === "target") { renderTaskAlt(body); return; }
     if (room.roundKind === "odd") {
-      const me_ = room.players.find(p => p.id === myId);
-      body.innerHTML = `<p class="muted">Kelimen: <b>${esc(myTask && myTask.kind === "odd" ? myTask.word : "?")}</b></p>
+      const me_ = room.players.find(p => p.id === myId), voted = me_ && me_.voted;
+      body.insertAdjacentHTML("beforeend", `<p>Kelimen: <b>${esc(myTask && myTask.kind === "odd" ? myTask.word : "?")}</b></p>
         <p class="muted">Farklı olanı seç. Doğru bilenler +2, farklı olan yakalanmazsa +3.</p>
-        ${me_ && me_.voted ? `<p style="color:#3ee0c4">Oyun kaydedildi.</p>` : ""}
-        ${room.players.filter(p => p.id !== myId).map(p => `<button class="btn ghost" style="width:100%;margin-bottom:6px" data-vote="${p.id}" ${me_ && me_.voted ? "disabled" : ""}>${esc(p.name)} (Oda ${p.num})</button>`).join("")}
-        <button class="btn ghost" style="width:100%" data-vote="skip" ${me_ && me_.voted ? "disabled" : ""}>Pas</button>`;
-      body.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => send({ type: "vote", target: b.dataset.vote }));
-    } else {
-      body.innerHTML = `<p class="muted">Kasa şifresi: 4 hane. Her oyuncunun bir ipucu var. Diğer odaları ara ve ipuçlarını topla, sonra aşağıdaki düğmeyle şifreyi gir.</p>
-        <p>İpucun: <b>${myTask && myTask.kind === "code" ? `Şifrenin ${myTask.pos}. hanesi ${myTask.digit}` : "?"}</b></p>${myTask && myTask.kind === "code" ? '<button class="btn gold" id="btnOpenKeypad" style="width:100%;margin-top:8px">🔐 Kasa şifresini gir</button>' : ""}`;
+        ${voted ? `<p style="color:#25d366">Oyun kaydedildi.</p>` : ""}
+        ${others.map(p => `<button class="ph-opt" data-vote="${p.id}" ${voted ? "disabled" : ""}>${esc(p.name)} (Oda ${p.num})</button>`).join("")}
+        <button class="ph-opt" data-vote="skip" ${voted ? "disabled" : ""}>Pas</button>`);
+    } else if (room.roundKind === "code") {
+      body.insertAdjacentHTML("beforeend", `<p class="muted">Kasa şifresi: 4 hane. Her oyuncunun bir ipucu var. Ara ve ipuçlarını topla.</p>
+        <p>İpucun: <b>${myTask && myTask.kind === "code" ? `Şifrenin ${myTask.pos}. hanesi ${myTask.digit}` : "?"}</b></p>
+        ${myTask && myTask.kind === "code" ? `<button class="ph-opt" id="btnOpenKeypad" style="background:#ffc857;color:#1a1140;font-weight:800;text-align:center">🔐 Kasa şifresini gir</button>` : ""}`);
+    } else if (room.roundKind === "roulette") {
+      body.insertAdjacentHTML("beforeend", `<p class="muted">Rus ruleti ortadaki ekranda oynanıyor. Silah sana gelince tetiği çekebilirsin.</p>`);
+    } else if (room.roundKind === "door") {
+      body.insertAdjacentHTML("beforeend", `<p class="muted">Kapılar açık. Koridorda serbestçe dolaşabilirsin.</p>`);
     }
   }
 }
+function callHTML(){
+  const nm = (callUI === "busy" || callUI === "declined") ? callBusyName : (callPeer ? callPeer.name : "?");
+  const av = `<div class="ph-bigav">${esc((nm || "?").charAt(0).toUpperCase())}</div><h3>${esc(nm || "?")}</h3>`;
+  let st = "", btns = "";
+  if (callUI === "out") { st = "Çalıyor..."; btns = `<button class="ph-circle no" data-act="cancel">✕</button><small>Kapat</small>`; }
+  else if (callUI === "in") { st = "Seni arıyor"; btns = `<div class="ph-btns"><div><button class="ph-circle ok" data-act="accept">✆</button><small>Aç</small></div><div><button class="ph-circle no" data-act="decline">✕</button><small>Reddet</small></div></div>`; }
+  else if (callUI === "connect") st = "Bağlanıyor...";
+  else if (callUI === "busy") st = "Meşgul";
+  else if (callUI === "declined") st = "Açmadı";
+  else if (callUI === "live") { st = `Görüşmede · <span id="callClock">${fmtClock()}</span>`; btns = `<button class="ph-circle no" data-act="hang">✕</button><small>Görüşmeyi kapat</small>`; }
+  return `<div class="ph-call-c">${av}<p class="ph-st">${st}</p><div class="${callUI === "out" || callUI === "live" ? "ph-btn1" : ""}">${btns}</div></div>`;
+}
+function phoneClick(e){
+  const v = e.target.closest("[data-vote]");
+  if (v) return send({ type: "vote", target: v.dataset.vote });
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const id = b.dataset.id;
+  switch (b.dataset.act) {
+    case "home": phoneTab = "home"; break;
+    case "go-wa": case "wa": phoneTab = "wa"; break;
+    case "go-tasks": phoneTab = "tasks"; break;
+    case "chat": phoneWith = id; phoneTab = "chat"; delete unreadOf[id]; break;
+    case "call": return startCall(id);
+    case "cancel": return cancelCall();
+    case "accept": return acceptCall();
+    case "decline": return declineCall();
+    case "hang": return send({ type: "hang" });
+  }
+  renderPhone(true);
+}
+$("phone").addEventListener("click", phoneClick);
+$("btnPhoneClose").onclick = closePhone;
+
+// ---------- Arama akışı ----------
+function startCall(id){
+  const p = room && room.players.find(x => x.id === id);
+  if (!p) return;
+  if (callUI) return toast("Zaten bir aramadasın.");
+  if (room.status !== "play") return toast("Aramalar oyun başlayınca açılır.");
+  callPeer = { id: p.id, name: p.name, num: p.num }; callUI = "out";
+  startRing("out");
+  send({ type: "ring", to: p.id });
+  const token = callPeer;
+  setTimeout(() => { if (callUI === "out" && callPeer === token) { cancelCall(); toast(`${p.name} yanıt vermedi.`); } }, 22000);
+  renderPhone(true);
+}
+function cancelCall(){
+  if (callUI === "out" && callPeer) send({ type: "cancel", to: callPeer.id });
+  endCallUi();
+}
+function acceptCall(){
+  if (!incoming) return;
+  send({ type: "accept", from: incoming.from });
+  stopRing(); incoming = null; callUI = "connect";
+  setTimeout(() => { if (callUI === "connect") endCallUi(); }, 5000);
+  renderPhone(true);
+}
+function declineCall(){
+  if (incoming) send({ type: "decline", from: incoming.from });
+  endCallUi();
+}
+function showIncoming(m){
+  if (callUI) { send({ type: "decline", from: m.from }); return; }   // zaten meşgulsün
+  incoming = m; callUI = "in"; callPeer = { id: m.from, name: m.fromName, num: m.fromNum };
+  startRing("in");
+  if (!phoneOpen) openPhone(); else renderPhone(true);
+  setTimeout(() => { if (incoming === m && callUI === "in") declineCall(); }, 25000);
+}
+function showCallResult(kind, name){
+  stopRing();
+  callUI = kind; callBusyName = name || (callPeer ? callPeer.name : "");
+  if (kind === "busy") { tone(480, 0, .25, .08); tone(480, .35, .25, .08); }
+  toast(kind === "busy" ? `${callBusyName} şu an meşgul.` : `${callBusyName} açmadı.`, 2200);
+  if (phoneOpen) renderPhone(true);
+  setTimeout(() => { if (callUI === kind) { callUI = null; callPeer = null; if (phoneOpen) renderPhone(true); } }, 2500);
+}
+function endCallUi(){
+  stopRing(); stopClock();
+  callUI = null; callPeer = null; incoming = null;
+  endMediaCall();
+  if (phoneOpen) renderPhone(true);
+}
+function startClock(){ stopClock(); callClockT = setInterval(() => { const el = $("callClock"); if (el) el.textContent = fmtClock(); }, 1000); }
+function stopClock(){ clearInterval(callClockT); callClockT = null; }
+function fmtClock(){ const s = Math.max(0, Math.floor((Date.now() - callSince) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function resetCalls(){
+  stopRing(); stopClock();
+  callUI = null; callPeer = null; incoming = null; callBusyName = "";
+  unreadOf = {}; lastShot = null; rlKey = ""; phoneTab = "home";
+  $("rouletteOv").classList.remove("show"); $("roundPop").classList.remove("show"); $("crt").classList.add("hidden");
+}
+
+// ---------- Mesajlaşma ----------
 $("btnSendDm").onclick = sendDm;
 $("phoneText").addEventListener("keydown", e => { if (e.key === "Enter") sendDm(); e.stopPropagation(); });
 function sendDm(){
@@ -617,31 +979,32 @@ function sendDm(){
 function addDm(m){
   const partner = m.self ? m.to : m.from;
   (dmLog[partner] = dmLog[partner] || []).push({ me: !!m.self, text: (m.self ? "" : `${m.fromName}: `) + m.text });
-  if (phoneOpen && phoneTab === "chat" && phoneWith === partner) renderPhone();
-  if (!m.self && !(phoneOpen && phoneWith === partner)) toast(`💬 ${m.fromName}: ${m.text}`, 2200);
+  if (!m.self) {
+    const open = phoneOpen && phoneTab === "chat" && phoneWith === partner;
+    if (!open) {
+      unreadOf[partner] = (unreadOf[partner] || 0) + 1;
+      msgSound();
+      toast(`💬 ${m.fromName}: ${m.text}`, 2200);
+    }
+  }
+  if (phoneOpen) renderPhone(true);
 }
-let ringing = null;
-function showRinging(m){
-  ringing = m;
-  const bar = $("callBar");
-  bar.style.display = "block";
-  bar.innerHTML = `📞 <b>${esc(m.fromName)}</b> (Oda ${m.fromNum}) arıyor
-    <div class="row" style="margin-top:6px"><button class="btn" id="btnAccept">Aç</button><button class="btn warn" id="btnDecline">Reddet</button></div>`;
-  $("btnAccept").onclick = () => { send({ type: "accept", from: m.from }); ringing = null; };
-  $("btnDecline").onclick = () => { send({ type: "decline", from: m.from }); bar.style.display = "none"; ringing = null; };
-  setTimeout(() => { if (ringing === m) { bar.style.display = "none"; ringing = null; } }, 20000);
-}
-function showCallBar(){
-  const bar = $("callBar");
-  bar.style.display = "block";
-  bar.innerHTML = `🟢 Görüşmede: <b>${esc(myCallWith ? myCallWith.name : "?")}</b>
-    <div class="muted" style="margin:4px 0 0;font-size:12px">Sesli sohbet ikinci fazda eklenecek. Şimdilik mesajlaşabilirsin.</div>
-    <div class="row" style="margin-top:6px"><button class="btn warn" id="btnHang">Kapat</button></div>`;
-  $("btnHang").onclick = () => send({ type: "hang" });
-}
-function hideCallBar(){ $("callBar").style.display = "none"; }
+
+// Kasa şifresi (masa etkileşimi tuş takımı)
 function closeKeypad(){ keypadOpen = false; $("keypad").classList.remove("show"); }
 
+// Görevler ekranındaki kablo/eşleştirme görünümü de burada çizilir
+// (renderTaskAlt yukarıda tanımlı).
+
+// ---------- Monitör ve rus ruleti etkileşimleri ----------
+$("crt").addEventListener("click", () => $("crt").classList.toggle("zoom"));
+$("rlTargets").addEventListener("click", e => {
+  const b = e.target.closest("[data-shoot]");
+  if (b) send({ type: "shoot", target: b.dataset.shoot });
+});
+$("lobbyCodeTxt").onclick = copyCode;
+
+// =====================================================================
 // =====================================================================
 // KASA ŞİFRESİ (masa etkileşimi)
 // =====================================================================
@@ -684,15 +1047,6 @@ addEventListener("keydown", e => {
   if (screen !== "game" || typing) return;
   if (e.target && e.target.tagName === "INPUT") return;
   keys[e.code] = true;
-  if (e.code === "KeyE") {
-    e.preventDefault();
-    if (keypadOpen) return;
-    const t = room && nearestInteract(me);
-    if (!t) return;
-    const my = room.players.find(p => p.id === myId);
-    if (t.type === "phone" && my && my.num - 1 === t.room) { phoneOpen ? closePhone() : openPhone(); }
-    else if (t.type === "phone") toast("Bu telefon sadece kendi odanda.");
-  }
   if (e.code === "Escape") { if (keypadOpen) closeKeypad(); else if (phoneOpen) closePhone(); }
   if (e.code === "KeyT") { e.preventDefault(); }
 });
@@ -939,12 +1293,13 @@ function regionOfTile(tx, ty){
   return roomOfTile(tx, ty);
 }
 
+const phoneParts = [[], [], [], [], [], [], [], []];
 // Ev telefonu: kırmızı gövde, ahize, zil ve kadran (masanın üstünde)
 function buildRedPhone(x, z, reg){
   const red = () => std({ color: 0xc4161c, roughness: 0.35, metalness: 0.1 });
   const part = (geo, mat, px, py, pz, rx = 0, rz = 0) => {
     const m = addMesh(mapGroup, geo, mat, x + px, 0.8 + py, z + pz, reg);
-    m.rotation.set(rx, 0, rz); return m;
+    m.rotation.set(rx, 0, rz); (phoneParts[reg] = phoneParts[reg] || []).push(m); return m;
   };
   part(new THREE.BoxGeometry(0.34, 0.07, 0.26), red(), 0, 0.035, 0);                       // gövde
   part(new THREE.BoxGeometry(0.08, 0.1, 0.08), red(), -0.12, 0.12, -0.08);                 // ahize yuvası
@@ -972,7 +1327,7 @@ function buildMap(){
   }
   for (let i = 0; i < 8; i++) {
     const b = roomBase(i);
-    const s = labelSprite(`ODA ${i + 1}`, "#3ee0c4", 3.2);
+    const s = squareSprite(i + 1);
     s.position.set(b.x0 + 5, 2.0, b.y0 + 2.2); s.visible = false; scene.add(s); roomLabels.push(s);
   }
   corridorLabel = labelSprite("KORİDOR", "#ffc857", 3.2);
@@ -1073,6 +1428,19 @@ function render3D(now){
     startFrame.visible = startAimed;
   }
   $("startHint").style.display = startAimed ? "flex" : "none";
+  // Ev telefonu: nişan alınca sarıya döner, sol tıkla açılır
+  phoneAimed = false;
+  const myP = room.players.find(p => p.id === myId);
+  const pm = myP && !inLob && !phoneOpen && !typing && room.status === "play" ? phoneParts[myP.num - 1] : null;
+  if (pm && pm.length) {
+    cam3.updateMatrixWorld(); aimRay.setFromCamera({ x: 0, y: 0 }, cam3);
+    const hit = aimRay.intersectObjects(pm, false);
+    phoneAimed = hit.length > 0 && hit[0].distance < 2.6;
+  }
+  const emis = phoneAimed ? 0x9a7a00 : 0x000000;
+  (phoneParts[myP ? myP.num - 1 : -1] || []).forEach(m => m.material.emissive.setHex(emis));
+  $("prompt").style.display = phoneAimed ? "block" : "none";
+  if (phoneAimed) $("prompt").textContent = "Sol tık: ev telefonunu aç";
   ren3.render(scene, cam3);
 }
 
@@ -1082,7 +1450,8 @@ cv.addEventListener("mousedown", () => { dragging = true; });
 addEventListener("mouseup", () => { dragging = false; });
 cv.addEventListener("click", () => {
   if (screen !== "game" || typing) return;
-  if (phoneOpen) closePhone();   // telefonun dışına tıklayınca kapanır
+  if (phoneOpen) { closePhone(); return; }
+  if (phoneAimed && room && room.status === "play") { openPhone(); return; }
   if (startAimed && room && room.status === "lobby" && room.hostId === myId) {
     if (room.players.length < MIN_PLAYERS) toast(`Başlatmak için en az ${MIN_PLAYERS} oyuncu gerekli.`);
     else send({ type: "start" });
@@ -1107,7 +1476,7 @@ function frame(now){
   const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
   if (screen !== "game" || !room) return;
   const my = room.players.find(p => p.id === myId);
-  const canMove = !typing && !phoneOpen && !keypadOpen && !$("endOv").classList.contains("show") && (!my || my.alive !== false);
+  const canMove = !typing && !phoneOpen && !keypadOpen && !$("rouletteOv").classList.contains("show") && !$("endOv").classList.contains("show") && (!my || my.alive !== false);
   if (canMove && (room.status === "lobby" || room.status === "play")) {
     const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
     const str = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
@@ -1122,15 +1491,6 @@ function frame(now){
     }
   }
   if (dirty && now - lastSend > 50) { send({ type: "pos", x: me.x, y: me.y }); lastSend = now; dirty = false; }
-  // İpucu
-  const t = nearestInteract(me);
-  let txt = "";
-  if (t && room.status !== "lobby") {
-    const mine = my && my.num - 1 === t.room;
-    if (t.type === "phone") txt = mine ? "[E] Ev telefonunu aç" : "";
-  }
-  $("prompt").style.display = txt ? "block" : "none";
-  $("prompt").textContent = txt;
   render3D(now);
 }
 requestAnimationFrame(frame);
